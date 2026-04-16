@@ -1,0 +1,3791 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker Commandverse - Complete Learning Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --ink: #1b1e37;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            circle at 10% 16%,
+            #c9f8ff 0%,
+            #c9f8ff 11%,
+            transparent 12%
+          ),
+          radial-gradient(
+            circle at 88% 18%,
+            #ffe2f1 0%,
+            #ffe2f1 10%,
+            transparent 11%
+          ),
+          radial-gradient(
+            circle at 14% 88%,
+            #d8ffea 0%,
+            #d8ffea 10%,
+            transparent 11%
+          ),
+          linear-gradient(145deg, #fff6df 0%, #ecf6ff 50%, #f8edff 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition:
+          background 0.3s ease,
+          color 0.2s ease;
+      }
+
+      body.dark {
+        color: #e8efff;
+        background:
+          radial-gradient(
+            circle at 12% 16%,
+            #104159 0%,
+            #104159 12%,
+            transparent 13%
+          ),
+          radial-gradient(
+            circle at 86% 20%,
+            #4f2341 0%,
+            #4f2341 10%,
+            transparent 11%
+          ),
+          radial-gradient(
+            circle at 16% 84%,
+            #214f3f 0%,
+            #214f3f 10%,
+            transparent 11%
+          ),
+          linear-gradient(145deg, #10192a 0%, #191532 50%, #1f2734 100%);
+      }
+
+      .toon {
+        border: 3px solid rgba(28, 28, 53, 0.2);
+        box-shadow: 8px 8px 0 rgba(28, 28, 53, 0.16);
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(6px);
+      }
+
+      body.dark .toon {
+        border-color: rgba(235, 244, 255, 0.2);
+        box-shadow: 8px 8px 0 rgba(2, 6, 23, 0.42);
+        background: rgba(12, 20, 34, 0.8);
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid rgba(100, 116, 139, 0.2);
+      }
+
+      body.dark .card {
+        background: rgba(15, 23, 42, 0.86);
+        border-color: rgba(148, 163, 184, 0.38);
+      }
+
+      .muted {
+        color: #475569;
+      }
+
+      body.dark .muted {
+        color: #cbd5e1;
+      }
+
+      .floaty {
+        animation: bob 6s ease-in-out infinite;
+      }
+
+      .spinny {
+        animation: spin 20s linear infinite;
+      }
+
+      .hidden-page {
+        display: none;
+      }
+
+      .copy-ok {
+        animation: flash 0.5s ease;
+      }
+
+      .progress-pill {
+        height: 11px;
+        border-radius: 99px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #38bdf8, #22c55e);
+        transition: width 0.24s ease;
+      }
+
+      .command-card {
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        border: 2px solid rgba(14, 116, 144, 0.14);
+        box-shadow: 0 8px 15px rgba(2, 132, 199, 0.1);
+      }
+
+      .command-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 26px rgba(2, 132, 199, 0.22);
+      }
+
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes flash {
+        from {
+          background: #bbf7d0;
+        }
+        to {
+          background: transparent;
+        }
+      }
+
+      @media print {
+        .no-print,
+        #mainTabs,
+        #darkModeToggle {
+          display: none !important;
+        }
+
+        .hidden-page {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="relative px-4 sm:px-8 pt-8 pb-10">
+      <div
+        class="absolute top-8 left-8 text-5xl sm:text-7xl floaty"
+        aria-hidden="true"
+      >
+        🐳
+      </div>
+      <div
+        class="absolute top-8 right-8 text-4xl sm:text-6xl spinny"
+        aria-hidden="true"
+      >
+        🛠️
+      </div>
+      <div class="max-w-7xl mx-auto mt-14 sm:mt-16">
+        <div class="toon rounded-3xl p-6 sm:p-10">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <p
+                class="font-black tracking-wide text-sm uppercase text-sky-700"
+              >
+                Docker Learning Playground
+              </p>
+              <h1 class="text-3xl sm:text-5xl font-black leading-tight mt-1">
+                Docker Commandverse
+                <span class="text-rose-600">Master Deck</span>
+              </h1>
+              <p class="mt-3 text-base sm:text-lg muted max-w-3xl">
+                Simple, colorful, and complete: commands, concepts, images,
+                learning path, compare mode, fun labs, and interview prep.
+              </p>
+            </div>
+            <button
+              id="darkModeToggle"
+              class="no-print px-4 py-2 rounded-full bg-slate-900 text-white font-bold"
+            >
+              Dark Mode
+            </button>
+          </div>
+
+          <div
+            class="mt-6 grid grid-cols-2 md:grid-cols-6 gap-3"
+            id="quickStats"
+          ></div>
+          <div
+            class="mt-6 flex flex-wrap gap-2 no-print"
+            id="mainTabs"
+            aria-label="Main pages"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-4 sm:px-8 pb-20">
+      <div class="max-w-7xl mx-auto space-y-8">
+        <section id="page-commands" class="page-section">
+          <div class="toon rounded-3xl p-5 sm:p-7">
+            <div class="grid xl:grid-cols-[1fr_auto] gap-4 items-start">
+              <div class="flex flex-wrap gap-2" id="levelFilters"></div>
+              <div
+                class="w-full xl:w-auto xl:min-w-[28rem] flex flex-wrap sm:flex-nowrap gap-2"
+              >
+                <input
+                  id="searchInput"
+                  type="text"
+                  placeholder="Search command, explain, example, alt..."
+                  class="w-full rounded-2xl border-2 border-slate-300 bg-white px-4 py-3 text-slate-900 focus:outline-none focus:ring-4 focus:ring-sky-200"
+                />
+                <button
+                  id="exportDataBtn"
+                  class="no-print px-4 py-2 rounded-2xl bg-cyan-700 text-white font-semibold whitespace-nowrap"
+                >
+                  Export JSON
+                </button>
+                <button
+                  id="printCheatBtn"
+                  class="no-print px-4 py-2 rounded-2xl bg-fuchsia-700 text-white font-semibold whitespace-nowrap"
+                >
+                  Print
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="mt-6 grid sm:grid-cols-2 xl:grid-cols-3 gap-4"
+              id="commandGrid"
+            ></div>
+          </div>
+        </section>
+
+        <section id="page-concepts" class="page-section hidden-page">
+          <div class="toon rounded-3xl p-6 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">
+              Concepts by Category
+            </h2>
+            <p class="mt-2 muted">
+              Core, Storage, Networking, Security, Scaling made easy with
+              practical details.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2" id="conceptTabs"></div>
+            <div
+              class="mt-5 grid sm:grid-cols-2 xl:grid-cols-3 gap-4"
+              id="conceptGrid"
+            ></div>
+          </div>
+        </section>
+
+        <section id="page-images" class="page-section hidden-page">
+          <div class="toon rounded-3xl p-6 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">
+              Popular Docker Images
+            </h2>
+            <p class="mt-2 muted">
+              What each image does, when to use it, startup examples, and simple
+              caveats.
+            </p>
+            <div
+              class="mt-5 grid sm:grid-cols-2 xl:grid-cols-3 gap-4"
+              id="imageGrid"
+            ></div>
+          </div>
+        </section>
+
+        <section id="page-learning" class="page-section hidden-page">
+          <div class="toon rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">
+                  Learning Path 2.0
+                </h2>
+                <p class="muted mt-2">
+                  Commands and quizzes move independently for better flow.
+                </p>
+              </div>
+              <button
+                id="resetLearningBtn"
+                class="no-print px-4 py-2 rounded-full bg-sky-700 text-white font-bold"
+              >
+                Reset Learning
+              </button>
+            </div>
+
+            <div class="mt-5 card rounded-2xl p-4">
+              <div class="flex flex-wrap gap-3 items-center justify-between">
+                <p class="font-bold">
+                  Path Progress: <span id="pathProgressText">0%</span>
+                </p>
+                <div id="badges" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div class="progress-pill mt-3">
+                <div
+                  id="pathProgressBar"
+                  class="progress-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid lg:grid-cols-2 gap-5">
+              <article class="card rounded-2xl p-4">
+                <p
+                  class="text-xs uppercase tracking-wide font-bold text-cyan-700"
+                >
+                  Command Lesson
+                </p>
+                <div id="pathCard" class="mt-2"></div>
+                <div class="no-print mt-4 flex flex-wrap gap-2">
+                  <button
+                    id="prevLessonBtn"
+                    class="px-4 py-2 rounded-full bg-slate-700 text-white font-semibold"
+                  >
+                    Prev Lesson
+                  </button>
+                  <button
+                    id="nextLessonBtn"
+                    class="px-4 py-2 rounded-full bg-rose-600 text-white font-semibold"
+                  >
+                    Next Lesson
+                  </button>
+                  <button
+                    id="completeLessonBtn"
+                    class="px-4 py-2 rounded-full bg-emerald-600 text-white font-semibold"
+                  >
+                    Mark Done
+                  </button>
+                </div>
+              </article>
+
+              <aside class="card rounded-2xl p-4">
+                <p
+                  class="text-xs uppercase tracking-wide font-bold text-indigo-700"
+                >
+                  Quiz Zone
+                </p>
+                <div id="learningQuiz" class="mt-2"></div>
+                <div class="no-print mt-4 flex flex-wrap gap-2">
+                  <button
+                    id="prevLearningQuizBtn"
+                    class="px-4 py-2 rounded-full bg-slate-700 text-white font-semibold"
+                  >
+                    Prev Quiz
+                  </button>
+                  <button
+                    id="nextLearningQuizBtn"
+                    class="px-4 py-2 rounded-full bg-violet-700 text-white font-semibold"
+                  >
+                    Next Quiz
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-compare" class="page-section hidden-page">
+          <div class="toon rounded-3xl p-6 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">
+              Command Comparison Mode
+            </h2>
+            <p class="mt-2 muted">
+              Classic CLI vs Compose vs Buildx for common tasks.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full border-collapse">
+                <thead>
+                  <tr class="bg-cyan-50 text-left">
+                    <th class="p-3 border border-slate-300">Task</th>
+                    <th class="p-3 border border-slate-300">Classic</th>
+                    <th class="p-3 border border-slate-300">Compose</th>
+                    <th class="p-3 border border-slate-300">Buildx</th>
+                  </tr>
+                </thead>
+                <tbody id="comparisonBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-interview" class="page-section hidden-page">
+          <div class="toon rounded-3xl p-6 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">
+              Interview Prep (200 Q&A)
+            </h2>
+            <p class="mt-2 muted">
+              Easy English answers. Split by Basic, Medium, Advanced, and Ultra
+              Pro.
+            </p>
+
+            <div
+              class="mt-4 card rounded-2xl p-4 border-cyan-200 bg-cyan-50/60"
+            >
+              <h3 class="font-black text-lg text-cyan-900">
+                Most Important Questions to Know
+              </h3>
+              <p class="mt-1 text-sm text-cyan-900/80">
+                Start with these high-priority interview questions first.
+              </p>
+              <div
+                class="mt-3 grid md:grid-cols-2 gap-3"
+                id="mustKnowInterviewList"
+              ></div>
+            </div>
+
+            <div class="mt-4 grid lg:grid-cols-[1fr_auto] gap-3 items-start">
+              <div
+                class="flex flex-wrap gap-2"
+                id="interviewLevelFilters"
+              ></div>
+              <div class="w-full lg:w-[30rem] flex gap-2">
+                <input
+                  id="interviewSearch"
+                  type="text"
+                  placeholder="Search interview questions..."
+                  class="w-full rounded-2xl border-2 border-slate-300 bg-white px-4 py-3 text-slate-900 focus:outline-none focus:ring-4 focus:ring-cyan-200"
+                />
+                <button
+                  id="exportInterviewBtn"
+                  class="no-print px-4 py-2 rounded-2xl bg-indigo-700 text-white font-semibold whitespace-nowrap"
+                >
+                  Export Q&A
+                </button>
+              </div>
+            </div>
+
+            <p class="mt-3 muted" id="interviewCount"></p>
+            <div class="mt-4 space-y-3" id="interviewList"></div>
+
+            <div class="no-print mt-4 flex flex-wrap items-center gap-2">
+              <button
+                id="prevInterviewPageBtn"
+                class="px-4 py-2 rounded-full bg-slate-700 text-white font-semibold"
+              >
+                Prev Page
+              </button>
+              <button
+                id="nextInterviewPageBtn"
+                class="px-4 py-2 rounded-full bg-indigo-700 text-white font-semibold"
+              >
+                Next Page
+              </button>
+              <span id="interviewPageInfo" class="text-sm muted"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-funlab" class="page-section hidden-page">
+          <div class="toon rounded-3xl p-6 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">
+              Fun Lab Refactor
+            </h2>
+            <p class="mt-2 muted">
+              Independent controls for drill mode and fun quiz mode.
+            </p>
+
+            <div class="mt-5 grid lg:grid-cols-3 gap-5">
+              <article class="card rounded-2xl p-4 lg:col-span-2">
+                <p
+                  class="text-xs uppercase tracking-wide font-bold text-emerald-700"
+                >
+                  Drill Mode
+                </p>
+                <div id="drillCard" class="mt-2"></div>
+                <div class="no-print mt-4 flex flex-wrap gap-2">
+                  <button
+                    id="prevDrillBtn"
+                    class="px-4 py-2 rounded-full bg-slate-700 text-white font-semibold"
+                  >
+                    Prev Drill
+                  </button>
+                  <button
+                    id="nextDrillBtn"
+                    class="px-4 py-2 rounded-full bg-emerald-700 text-white font-semibold"
+                  >
+                    Next Drill
+                  </button>
+                  <button
+                    id="randomDrillBtn"
+                    class="px-4 py-2 rounded-full bg-orange-600 text-white font-semibold"
+                  >
+                    Random Drill
+                  </button>
+                </div>
+              </article>
+
+              <aside class="card rounded-2xl p-4">
+                <p
+                  class="text-xs uppercase tracking-wide font-bold text-pink-700"
+                >
+                  Fun Quiz
+                </p>
+                <div id="labQuiz" class="mt-2"></div>
+                <div class="no-print mt-4 flex flex-wrap gap-2">
+                  <button
+                    id="prevLabQuizBtn"
+                    class="px-4 py-2 rounded-full bg-slate-700 text-white font-semibold"
+                  >
+                    Prev Quiz
+                  </button>
+                  <button
+                    id="nextLabQuizBtn"
+                    class="px-4 py-2 rounded-full bg-pink-700 text-white font-semibold"
+                  >
+                    Next Quiz
+                  </button>
+                </div>
+              </aside>
+            </div>
+
+            <div class="mt-5 grid md:grid-cols-2 gap-4">
+              <article class="card rounded-2xl p-4">
+                <h3 class="font-black text-lg">Favorites</h3>
+                <p class="muted mt-1">Save your frequent commands.</p>
+                <div id="favoritesList" class="mt-3 space-y-2"></div>
+              </article>
+              <article class="card rounded-2xl p-4">
+                <h3 class="font-black text-lg">7 Day Mini Challenge</h3>
+                <ol class="mt-2 list-decimal pl-5 text-sm muted space-y-1">
+                  <li>Pull, run, ps, logs</li>
+                  <li>Container shell and copy</li>
+                  <li>Volumes and bind mounts</li>
+                  <li>Networks and service DNS</li>
+                  <li>Build, tag, push</li>
+                  <li>Prune, inspect, monitor</li>
+                  <li>Buildx + scan + multi-arch</li>
+                </ol>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="px-4 sm:px-8 pb-10">
+      <div class="max-w-7xl mx-auto text-center text-sm muted">
+        Safe practice tip: use throwaway containers before production changes.
+      </div>
+    </footer>
+
+    <script>
+      function make(level, command, explain, examples, alternatives) {
+        return { level, command, explain, examples, alternatives };
+      }
+
+      const dockerCommands = [
+        make(
+          "basic",
+          "docker --version",
+          "Show Docker version.",
+          ["docker --version", "docker version"],
+          ["docker info", "docker version --format '{{.Client.Version}}'"],
+        ),
+        make(
+          "basic",
+          "docker help",
+          "Show help for Docker CLI.",
+          ["docker help", "docker run --help"],
+          ["docker --help", "docker <cmd> --help"],
+        ),
+        make(
+          "basic",
+          "docker info",
+          "Show system-wide Docker details.",
+          ["docker info", "docker info --format '{{.ServerVersion}}'"],
+          ["docker version", "docker context ls"],
+        ),
+        make(
+          "basic",
+          "docker pull",
+          "Download image from registry.",
+          ["docker pull nginx:latest", "docker pull redis:7-alpine"],
+          ["docker image pull nginx", "docker compose pull"],
+        ),
+        make(
+          "basic",
+          "docker images",
+          "List local images.",
+          ["docker images", "docker image ls -a"],
+          [
+            "docker image ls",
+            "docker images --format 'table {{.Repository}}\\t{{.Tag}}'",
+          ],
+        ),
+        make(
+          "basic",
+          "docker run",
+          "Start a container from image.",
+          ["docker run -d -p 8080:80 nginx", "docker run --rm -it alpine sh"],
+          ["docker container run -d nginx", "docker compose up -d"],
+        ),
+        make(
+          "basic",
+          "docker ps",
+          "List containers.",
+          ["docker ps", "docker ps -a"],
+          ["docker container ls", "docker container ls -a"],
+        ),
+        make(
+          "basic",
+          "docker stop",
+          "Stop running container.",
+          ["docker stop web", "docker stop $(docker ps -q)"],
+          ["docker kill web", "docker compose stop"],
+        ),
+        make(
+          "basic",
+          "docker start",
+          "Start stopped container.",
+          [
+            "docker start web",
+            "docker start $(docker ps -aq --filter status=exited)",
+          ],
+          ["docker restart web", "docker compose start"],
+        ),
+        make(
+          "basic",
+          "docker restart",
+          "Restart a container.",
+          ["docker restart web", "docker restart db"],
+          ["docker stop && docker start", "docker compose restart"],
+        ),
+        make(
+          "basic",
+          "docker rm",
+          "Delete stopped container.",
+          ["docker rm web", "docker container prune"],
+          [
+            "docker container rm web",
+            "docker rm $(docker ps -aq --filter status=exited)",
+          ],
+        ),
+        make(
+          "basic",
+          "docker rmi",
+          "Delete image.",
+          ["docker rmi nginx:latest", "docker image rm redis:7"],
+          ["docker image prune", "docker image prune -a"],
+        ),
+        make(
+          "basic",
+          "docker logs",
+          "Read container logs.",
+          ["docker logs -f web", "docker logs --tail 100 web"],
+          ["docker compose logs -f web", "docker service logs web"],
+        ),
+        make(
+          "basic",
+          "docker exec",
+          "Run command inside container.",
+          ["docker exec -it web sh", "docker exec web ls -la /"],
+          ["docker compose exec web sh", "docker attach web"],
+        ),
+        make(
+          "basic",
+          "docker rename",
+          "Rename a container.",
+          ["docker rename oldname newname", "docker rename web web-v2"],
+          ["remove and rerun", "compose service rename"],
+        ),
+        make(
+          "basic",
+          "docker pause",
+          "Pause all processes in container.",
+          ["docker pause web", "docker pause db"],
+          ["docker stop", "resource limits"],
+        ),
+        make(
+          "basic",
+          "docker unpause",
+          "Resume paused container.",
+          ["docker unpause web", "docker unpause db"],
+          ["docker restart", "docker start"],
+        ),
+        make(
+          "basic",
+          "docker attach",
+          "Attach terminal to main process.",
+          ["docker attach web", "docker attach app"],
+          ["docker exec -it", "docker logs -f"],
+        ),
+        make(
+          "basic",
+          "docker wait",
+          "Wait until container stops.",
+          ["docker wait web", "docker wait $(docker ps -q)"],
+          ["docker events", "scripts with healthchecks"],
+        ),
+
+        make(
+          "medium",
+          "docker cp",
+          "Copy files host <-> container.",
+          [
+            "docker cp ./a.txt web:/tmp/a.txt",
+            "docker cp web:/var/log/nginx/access.log ./",
+          ],
+          ["bind mount", "named volume"],
+        ),
+        make(
+          "medium",
+          "docker inspect",
+          "Detailed JSON metadata.",
+          [
+            "docker inspect web",
+            "docker inspect --format '{{.State.Status}}' web",
+          ],
+          ["docker ps --format '{{.Names}} {{.Status}}'", "docker port web"],
+        ),
+        make(
+          "medium",
+          "docker port",
+          "View port mappings.",
+          ["docker port web", "docker port web 80"],
+          ["docker ps --format '{{.Ports}}'", "docker inspect web"],
+        ),
+        make(
+          "medium",
+          "docker stats",
+          "Live CPU/memory usage.",
+          ["docker stats", "docker stats --no-stream"],
+          ["docker top web", "cAdvisor + Prometheus"],
+        ),
+        make(
+          "medium",
+          "docker top",
+          "Processes inside container.",
+          ["docker top web", "docker top db"],
+          ["docker exec ps aux", "docker stats"],
+        ),
+        make(
+          "medium",
+          "docker diff",
+          "Filesystem changes inside container.",
+          ["docker diff web", "docker diff app"],
+          ["docker commit", "rebuild with Dockerfile"],
+        ),
+        make(
+          "medium",
+          "docker commit",
+          "Create image from container state.",
+          ["docker commit web myweb:snapshot", "docker commit db mydb:temp"],
+          ["docker build", "docker export/import"],
+        ),
+        make(
+          "medium",
+          "docker save",
+          "Export image as tar.",
+          [
+            "docker save myapp:1.0 -o myapp.tar",
+            "docker save nginx -o nginx.tar",
+          ],
+          ["docker push", "docker buildx --push"],
+        ),
+        make(
+          "medium",
+          "docker load",
+          "Import image tar.",
+          ["docker load -i myapp.tar", "docker load < nginx.tar"],
+          ["docker pull", "internal registry pull"],
+        ),
+        make(
+          "medium",
+          "docker volume",
+          "Manage named volumes.",
+          ["docker volume create pgdata", "docker volume ls"],
+          ["bind mount", "tmpfs"],
+        ),
+        make(
+          "medium",
+          "docker volume prune",
+          "Delete unused volumes.",
+          ["docker volume prune", "docker volume prune -f"],
+          ["docker system prune --volumes", "manual volume rm"],
+        ),
+        make(
+          "medium",
+          "docker network",
+          "Manage container networks.",
+          [
+            "docker network create app-net",
+            "docker network connect app-net web",
+          ],
+          ["compose networks", "default bridge"],
+        ),
+        make(
+          "medium",
+          "docker network prune",
+          "Delete unused networks.",
+          ["docker network prune", "docker network prune -f"],
+          ["docker system prune", "manual network rm"],
+        ),
+        make(
+          "medium",
+          "docker image prune",
+          "Delete dangling or unused images.",
+          ["docker image prune", "docker image prune -a"],
+          ["docker rmi", "docker system prune"],
+        ),
+        make(
+          "medium",
+          "docker container prune",
+          "Delete stopped containers.",
+          ["docker container prune", "docker container prune -f"],
+          ["docker rm $(docker ps -aq)", "docker system prune"],
+        ),
+        make(
+          "medium",
+          "docker system df",
+          "Show Docker disk usage.",
+          ["docker system df", "docker system df -v"],
+          ["docker image ls", "docker volume ls"],
+        ),
+        make(
+          "medium",
+          "docker update",
+          "Update container resources.",
+          ["docker update --memory 512m web", "docker update --cpus 1.5 api"],
+          ["recreate container", "compose limits"],
+        ),
+        make(
+          "medium",
+          "docker image inspect",
+          "Inspect image metadata.",
+          [
+            "docker image inspect nginx",
+            "docker image inspect --format '{{.Architecture}}' nginx",
+          ],
+          ["docker inspect", "docker history"],
+        ),
+
+        make(
+          "advanced",
+          "docker build",
+          "Build image from Dockerfile.",
+          [
+            "docker build -t myapp:1.0 .",
+            "docker build --no-cache -t myapp:fresh .",
+          ],
+          ["docker buildx build", "docker compose build"],
+        ),
+        make(
+          "advanced",
+          "docker tag",
+          "Tag image with new name/version.",
+          [
+            "docker tag myapp:1.0 myrepo/myapp:prod",
+            "docker tag myapp:1.0 ghcr.io/acme/myapp:1.0",
+          ],
+          ["tag in CI", "tag during build"],
+        ),
+        make(
+          "advanced",
+          "docker push",
+          "Push image to registry.",
+          [
+            "docker push myrepo/myapp:prod",
+            "docker push ghcr.io/acme/myapp:1.0",
+          ],
+          ["buildx --push", "registry mirror"],
+        ),
+        make(
+          "advanced",
+          "docker login",
+          "Authenticate to registry.",
+          ["docker login", "docker login ghcr.io -u USER"],
+          ["token auth", "credential helper"],
+        ),
+        make(
+          "advanced",
+          "docker logout",
+          "Clear registry session.",
+          ["docker logout", "docker logout ghcr.io"],
+          ["remove config entry", "rotate tokens"],
+        ),
+        make(
+          "advanced",
+          "docker compose up",
+          "Start full app stack.",
+          ["docker compose up -d", "docker compose up --build -d"],
+          ["docker compose start", "docker stack deploy"],
+        ),
+        make(
+          "advanced",
+          "docker compose down",
+          "Stop and remove compose stack.",
+          ["docker compose down", "docker compose down -v"],
+          ["docker compose stop", "docker compose rm"],
+        ),
+        make(
+          "advanced",
+          "docker compose logs",
+          "Logs per service.",
+          ["docker compose logs -f api", "docker compose logs --tail 200 db"],
+          ["docker logs", "central logging"],
+        ),
+        make(
+          "advanced",
+          "docker compose exec",
+          "Shell in service container.",
+          [
+            "docker compose exec api sh",
+            "docker compose exec db psql -U postgres",
+          ],
+          ["docker exec", "docker compose run"],
+        ),
+        make(
+          "advanced",
+          "docker compose pull",
+          "Pull all service images.",
+          ["docker compose pull", "docker compose pull api"],
+          ["docker pull", "CI pre-pull"],
+        ),
+        make(
+          "advanced",
+          "docker compose build",
+          "Build service images.",
+          ["docker compose build", "docker compose build api"],
+          ["docker build", "buildx bake"],
+        ),
+        make(
+          "advanced",
+          "docker compose config",
+          "Validate and show merged compose.",
+          ["docker compose config", "docker compose config --services"],
+          ["yaml lint", "manual check"],
+        ),
+        make(
+          "advanced",
+          "docker compose ps",
+          "List service containers.",
+          ["docker compose ps", "docker compose ps -a"],
+          ["docker ps", "docker container ls"],
+        ),
+        make(
+          "advanced",
+          "docker compose restart",
+          "Restart services.",
+          ["docker compose restart", "docker compose restart api"],
+          ["docker restart", "compose down/up"],
+        ),
+        make(
+          "advanced",
+          "docker compose rm",
+          "Remove stopped service containers.",
+          ["docker compose rm", "docker compose rm -f"],
+          ["docker rm", "compose down"],
+        ),
+        make(
+          "advanced",
+          "docker system prune",
+          "Cleanup unused Docker resources.",
+          ["docker system prune -a", "docker system prune --volumes"],
+          ["docker image prune -a", "docker volume prune"],
+        ),
+        make(
+          "advanced",
+          "docker builder prune",
+          "Cleanup build cache.",
+          ["docker builder prune", "docker builder prune -a"],
+          ["docker system prune", "build cache policy"],
+        ),
+        make(
+          "advanced",
+          "docker history",
+          "Show image layer history.",
+          ["docker history myapp:1.0", "docker history --no-trunc myapp:1.0"],
+          ["dive", "multi-stage builds"],
+        ),
+        make(
+          "advanced",
+          "docker export",
+          "Export container filesystem.",
+          ["docker export web > web.tar", "docker export db > db.tar"],
+          ["docker save", "backup via volumes"],
+        ),
+        make(
+          "advanced",
+          "docker import",
+          "Create image from tar archive.",
+          [
+            "docker import web.tar myweb:imported",
+            "docker import db.tar mydb:imported",
+          ],
+          ["docker load", "docker build"],
+        ),
+
+        make(
+          "ultra-pro",
+          "docker buildx",
+          "Advanced builder and multi-platform builds.",
+          [
+            "docker buildx ls",
+            "docker buildx build --platform linux/amd64,linux/arm64 -t myrepo/app:latest --push .",
+          ],
+          ["docker build", "remote BuildKit"],
+        ),
+        make(
+          "ultra-pro",
+          "docker buildx bake",
+          "Run matrix builds from bake file.",
+          ["docker buildx bake", "docker buildx bake --file docker-bake.hcl"],
+          ["manual buildx commands", "CI matrix build"],
+        ),
+        make(
+          "ultra-pro",
+          "docker context",
+          "Switch Docker engine endpoints.",
+          ["docker context ls", "docker context use prod"],
+          ["DOCKER_HOST", "ssh contexts"],
+        ),
+        make(
+          "ultra-pro",
+          "docker manifest",
+          "Manage multi-arch manifests.",
+          [
+            "docker manifest inspect myrepo/app:latest",
+            "docker manifest create myrepo/app:latest myrepo/app:amd64 myrepo/app:arm64",
+          ],
+          ["buildx auto-manifest", "registry pipeline"],
+        ),
+        make(
+          "ultra-pro",
+          "docker scout",
+          "Security and supply-chain scanning.",
+          [
+            "docker scout cves myrepo/app:latest",
+            "docker scout quickview myrepo/app:latest",
+          ],
+          ["Trivy", "Snyk"],
+        ),
+        make(
+          "ultra-pro",
+          "docker events",
+          "Stream daemon events.",
+          ["docker events", "docker events --filter type=container"],
+          ["daemon logs", "orchestrator events"],
+        ),
+        make(
+          "ultra-pro",
+          "docker plugin",
+          "Manage Docker plugins.",
+          ["docker plugin ls", "docker plugin install vieux/sshfs"],
+          ["built-in drivers", "host integrations"],
+        ),
+        make(
+          "ultra-pro",
+          "docker node",
+          "Swarm node operations.",
+          [
+            "docker node ls",
+            "docker node update --availability drain worker-1",
+          ],
+          ["kubernetes node ops", "manual host maintenance"],
+        ),
+        make(
+          "ultra-pro",
+          "docker service",
+          "Swarm service operations.",
+          ["docker service ls", "docker service scale web=5"],
+          ["docker compose scale", "kubernetes deployment"],
+        ),
+        make(
+          "ultra-pro",
+          "docker stack",
+          "Deploy stack in swarm.",
+          ["docker stack deploy -c compose.yml app", "docker stack ps app"],
+          ["compose up", "helm/k8s"],
+        ),
+        make(
+          "ultra-pro",
+          "docker secret",
+          "Manage swarm secrets.",
+          [
+            "docker secret create db_password ./db_password.txt",
+            "docker secret ls",
+          ],
+          ["vault", "secret manager"],
+        ),
+        make(
+          "ultra-pro",
+          "docker config",
+          "Manage swarm configs.",
+          ["docker config create app_conf ./app.conf", "docker config ls"],
+          ["environment variables", "config management"],
+        ),
+        make(
+          "ultra-pro",
+          "docker swarm",
+          "Initialize and manage swarm mode.",
+          ["docker swarm init", "docker swarm join-token manager"],
+          ["kubernetes", "single-node docker"],
+        ),
+        make(
+          "ultra-pro",
+          "docker service update",
+          "Update service settings live.",
+          [
+            "docker service update --image myapp:v2 web",
+            "docker service update --replicas 5 web",
+          ],
+          ["stack deploy", "rolling updates in k8s"],
+        ),
+        make(
+          "ultra-pro",
+          "docker checkpoint",
+          "Save running state with CRIU.",
+          [
+            "docker checkpoint create web snap1",
+            "docker start --checkpoint snap1 web",
+          ],
+          ["rolling restart", "app-level state persistence"],
+        ),
+        make(
+          "ultra-pro",
+          "docker trust",
+          "Sign and verify image content trust.",
+          [
+            "docker trust inspect myrepo/app",
+            "docker trust sign myrepo/app:prod",
+          ],
+          ["sigstore/cosign", "registry policy"],
+        ),
+      ];
+
+      const dockerConcepts = [
+        {
+          category: "core",
+          title: "Image",
+          emoji: "📦",
+          easy: "Blueprint used to create containers.",
+          why: "Lets teams run same app everywhere.",
+          watch: "Pin versions, avoid only latest.",
+          example: "nginx:1.27",
+        },
+        {
+          category: "core",
+          title: "Container",
+          emoji: "🫙",
+          easy: "Running instance of an image.",
+          why: "Isolates app dependencies.",
+          watch: "Containers are ephemeral by default.",
+          example: "docker run -d nginx",
+        },
+        {
+          category: "core",
+          title: "Dockerfile",
+          emoji: "🧾",
+          easy: "Recipe to build images.",
+          why: "Keeps builds repeatable.",
+          watch: "Order steps for cache efficiency.",
+          example: "FROM node:20-alpine",
+        },
+        {
+          category: "core",
+          title: "Tag",
+          emoji: "🏷️",
+          easy: "Version label for image.",
+          why: "Easy rollbacks and tracking.",
+          watch: "Do not overwrite prod tags casually.",
+          example: "myapp:1.4.2",
+        },
+        {
+          category: "core",
+          title: "Registry",
+          emoji: "🏪",
+          easy: "Store and share images.",
+          why: "Team and CI/CD distribution.",
+          watch: "Set auth and scan policies.",
+          example: "ghcr.io/org/app",
+        },
+        {
+          category: "core",
+          title: "Compose",
+          emoji: "🎼",
+          easy: "One file to run many services.",
+          why: "Simple local environments.",
+          watch: "Keep secrets out of compose file.",
+          example: "compose.yaml",
+        },
+
+        {
+          category: "storage",
+          title: "Volume",
+          emoji: "💾",
+          easy: "Docker-managed persistent storage.",
+          why: "Data survives container deletion.",
+          watch: "Prune unused volumes carefully.",
+          example: "docker volume create pgdata",
+        },
+        {
+          category: "storage",
+          title: "Bind Mount",
+          emoji: "🧲",
+          easy: "Host folder mounted into container.",
+          why: "Great for local code changes.",
+          watch: "Host path permissions matter.",
+          example: "-v ./src:/app/src",
+        },
+        {
+          category: "storage",
+          title: "tmpfs",
+          emoji: "⚡",
+          easy: "Memory-backed temporary storage.",
+          why: "High speed and no disk writes.",
+          watch: "Data is lost on restart.",
+          example: "--tmpfs /tmp",
+        },
+        {
+          category: "storage",
+          title: "Layer Cache",
+          emoji: "🥞",
+          easy: "Reuse previous build layers.",
+          why: "Faster rebuilds.",
+          watch: "Changing earlier layer busts cache.",
+          example: "COPY package*.json first",
+        },
+        {
+          category: "storage",
+          title: "Named Volume Backup",
+          emoji: "🧰",
+          easy: "Backup volume data via helper container.",
+          why: "Safer migrations.",
+          watch: "Test restore process too.",
+          example: "tar backup inside helper container",
+        },
+        {
+          category: "storage",
+          title: "Read-only Filesystem",
+          emoji: "🔒",
+          easy: "Run with read-only root fs.",
+          why: "Harder to tamper runtime.",
+          watch: "Need writable mounts for temp data.",
+          example: "--read-only",
+        },
+
+        {
+          category: "networking",
+          title: "Bridge",
+          emoji: "🌉",
+          easy: "Default local network mode.",
+          why: "Easy container-to-container communication.",
+          watch: "Expose only required ports.",
+          example: "docker network create app-net",
+        },
+        {
+          category: "networking",
+          title: "Port Mapping",
+          emoji: "🚪",
+          easy: "Map container to host ports.",
+          why: "Access service from browser.",
+          watch: "Avoid conflicting host ports.",
+          example: "-p 8080:80",
+        },
+        {
+          category: "networking",
+          title: "Service DNS",
+          emoji: "🧭",
+          easy: "Service names resolve inside network.",
+          why: "No hard-coded IPs.",
+          watch: "Only works on shared network.",
+          example: "db:5432",
+        },
+        {
+          category: "networking",
+          title: "Overlay",
+          emoji: "🕸️",
+          easy: "Network across swarm nodes.",
+          why: "Multi-host service communication.",
+          watch: "Requires swarm mode.",
+          example: "docker network create -d overlay",
+        },
+        {
+          category: "networking",
+          title: "Host Network",
+          emoji: "🏎️",
+          easy: "Container shares host network stack.",
+          why: "Lower overhead for some workloads.",
+          watch: "Less isolation.",
+          example: "--network host",
+        },
+        {
+          category: "networking",
+          title: "Custom DNS",
+          emoji: "📡",
+          easy: "Set DNS server for container.",
+          why: "Enterprise or private DNS routing.",
+          watch: "DNS failures break service discovery.",
+          example: "--dns 1.1.1.1",
+        },
+
+        {
+          category: "security",
+          title: "Registry Auth",
+          emoji: "🔐",
+          easy: "Login with user/token.",
+          why: "Pull private images safely.",
+          watch: "Use tokens not plain passwords.",
+          example: "docker login ghcr.io",
+        },
+        {
+          category: "security",
+          title: "Image Scans",
+          emoji: "🛡️",
+          easy: "Check known vulnerabilities.",
+          why: "Catch risk before release.",
+          watch: "Fix high severity first.",
+          example: "docker scout cves",
+        },
+        {
+          category: "security",
+          title: "Secrets",
+          emoji: "🤫",
+          easy: "Store sensitive values securely.",
+          why: "Avoid secret leaks in image/code.",
+          watch: "Rotate secrets regularly.",
+          example: "docker secret create",
+        },
+        {
+          category: "security",
+          title: "Least Privilege",
+          emoji: "👮",
+          easy: "Run as non-root user.",
+          why: "Limits impact of compromise.",
+          watch: "Adjust file ownership in image.",
+          example: "USER node",
+        },
+        {
+          category: "security",
+          title: "Read-only Mounts",
+          emoji: "📘",
+          easy: "Mount data read-only where possible.",
+          why: "Prevents accidental writes.",
+          watch: "App must not need write access.",
+          example: "-v ./config:/app/config:ro",
+        },
+        {
+          category: "security",
+          title: "Content Trust",
+          emoji: "✅",
+          easy: "Verify signed images.",
+          why: "Reduces tampered image risk.",
+          watch: "Signature workflow required.",
+          example: "DOCKER_CONTENT_TRUST=1",
+        },
+
+        {
+          category: "scaling",
+          title: "Orchestration",
+          emoji: "🧠",
+          easy: "Manage many containers.",
+          why: "Automated scheduling and recovery.",
+          watch: "Needs monitoring and observability.",
+          example: "swarm or kubernetes",
+        },
+        {
+          category: "scaling",
+          title: "Multi-Arch",
+          emoji: "🌍",
+          easy: "One image for many CPU types.",
+          why: "Run same image on ARM and AMD.",
+          watch: "Cross-arch build time can be longer.",
+          example: "buildx --platform",
+        },
+        {
+          category: "scaling",
+          title: "Healthcheck",
+          emoji: "❤️",
+          easy: "Detect unhealthy containers.",
+          why: "Enables auto restart strategies.",
+          watch: "Health endpoint should be lightweight.",
+          example: "HEALTHCHECK CMD curl",
+        },
+        {
+          category: "scaling",
+          title: "Rolling Update",
+          emoji: "🔁",
+          easy: "Update app gradually.",
+          why: "Lower user impact during deploy.",
+          watch: "Test rollback path.",
+          example: "docker service update",
+        },
+        {
+          category: "scaling",
+          title: "Horizontal Scale",
+          emoji: "📈",
+          easy: "Increase replicas of service.",
+          why: "Handle higher traffic.",
+          watch: "Needs stateless app design.",
+          example: "docker service scale web=5",
+        },
+        {
+          category: "scaling",
+          title: "Resource Limits",
+          emoji: "🎛️",
+          easy: "Set CPU and memory limits.",
+          why: "Protect host from noisy containers.",
+          watch: "Too strict limits can crash app.",
+          example: "--cpus 1 --memory 512m",
+        },
+      ];
+
+      const popularImages = [
+        {
+          name: "nginx",
+          what: "Fast web server and reverse proxy.",
+          goodFor: "Static sites, reverse proxy, API gateway.",
+          note: "Great default web front.",
+          quickRun: "docker run -d -p 8080:80 nginx",
+          details: "Very stable, tiny config for simple use.",
+          alt: "caddy or traefik",
+        },
+        {
+          name: "redis",
+          what: "In-memory key-value store.",
+          goodFor: "Cache, sessions, queue buffer.",
+          note: "Extremely fast in RAM.",
+          quickRun: "docker run -d -p 6379:6379 redis",
+          details: "Use persistence only if needed.",
+          alt: "memcached",
+        },
+        {
+          name: "postgres",
+          what: "Feature-rich SQL database.",
+          goodFor: "Production transactional apps.",
+          note: "Use volume for data safety.",
+          quickRun:
+            "docker run -d -e POSTGRES_PASSWORD=pass -v pgdata:/var/lib/postgresql/data postgres",
+          details: "Strong ACID support.",
+          alt: "mysql",
+        },
+        {
+          name: "mysql",
+          what: "Popular SQL database.",
+          goodFor: "LAMP stacks and web apps.",
+          note: "Simple and widely used.",
+          quickRun: "docker run -d -e MYSQL_ROOT_PASSWORD=pass mysql",
+          details: "Good tooling and compatibility.",
+          alt: "mariadb",
+        },
+        {
+          name: "mongo",
+          what: "Document NoSQL database.",
+          goodFor: "Flexible schema apps.",
+          note: "Stores JSON-like documents.",
+          quickRun: "docker run -d -p 27017:27017 mongo",
+          details: "Easy for rapidly changing models.",
+          alt: "couchbase",
+        },
+        {
+          name: "node",
+          what: "Node.js runtime image.",
+          goodFor: "JavaScript APIs and SSR.",
+          note: "Use slim/alpine variants.",
+          quickRun: "docker run -it --rm node:20 node -v",
+          details: "Best for JS/TS apps.",
+          alt: "deno",
+        },
+        {
+          name: "python",
+          what: "Python runtime image.",
+          goodFor: "APIs, jobs, scripts, ML services.",
+          note: "Pin exact versions.",
+          quickRun: "docker run -it --rm python:3.12 python --version",
+          details: "Huge ecosystem support.",
+          alt: "pypy",
+        },
+        {
+          name: "alpine",
+          what: "Tiny Linux base image.",
+          goodFor: "Small final image size.",
+          note: "Minimal tools included.",
+          quickRun: "docker run -it --rm alpine sh",
+          details: "Great for scratch-like workflows.",
+          alt: "debian slim",
+        },
+        {
+          name: "ubuntu",
+          what: "General Linux base image.",
+          goodFor: "Debug-friendly custom images.",
+          note: "Bigger than alpine.",
+          quickRun: "docker run -it --rm ubuntu bash",
+          details: "Familiar package ecosystem.",
+          alt: "debian",
+        },
+        {
+          name: "rabbitmq",
+          what: "Message broker queue server.",
+          goodFor: "Async processing and event pipelines.",
+          note: "Management UI is useful.",
+          quickRun:
+            "docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:management",
+          details: "Reliable queueing patterns.",
+          alt: "nats",
+        },
+        {
+          name: "traefik",
+          what: "Dynamic edge proxy.",
+          goodFor: "Container routing with labels.",
+          note: "Compose-friendly ingress.",
+          quickRun: "docker run traefik version",
+          details: "Auto-discovery from Docker metadata.",
+          alt: "nginx proxy",
+        },
+        {
+          name: "caddy",
+          what: "Web server with auto HTTPS.",
+          goodFor: "Simple secure deployments.",
+          note: "Easy config language.",
+          quickRun: "docker run -d -p 80:80 -p 443:443 caddy",
+          details: "Very clean defaults.",
+          alt: "nginx",
+        },
+        {
+          name: "grafana",
+          what: "Dashboard and visualization platform.",
+          goodFor: "Metrics and monitoring UI.",
+          note: "Common with Prometheus.",
+          quickRun: "docker run -d -p 3000:3000 grafana/grafana",
+          details: "Excellent dashboard ecosystem.",
+          alt: "kibana",
+        },
+        {
+          name: "prom/prometheus",
+          what: "Metrics scraping backend.",
+          goodFor: "Monitoring infrastructure and apps.",
+          note: "Time-series focus.",
+          quickRun: "docker run -d -p 9090:9090 prom/prometheus",
+          details: "Great alert ecosystem.",
+          alt: "victoria metrics",
+        },
+        {
+          name: "elasticsearch",
+          what: "Search and analytics engine.",
+          goodFor: "Logs and full-text search.",
+          note: "Needs memory tuning.",
+          quickRun:
+            "docker run -d -p 9200:9200 -e discovery.type=single-node elasticsearch:8",
+          details: "Powerful but heavier footprint.",
+          alt: "opensearch",
+        },
+        {
+          name: "httpd",
+          what: "Apache HTTP server.",
+          goodFor: "Legacy web hosting stacks.",
+          note: "Mature ecosystem.",
+          quickRun: "docker run -d -p 8081:80 httpd",
+          details: "Very common in enterprise.",
+          alt: "nginx",
+        },
+        {
+          name: "busybox",
+          what: "Ultra-light command toolbox.",
+          goodFor: "Debug and quick utility tasks.",
+          note: "Minimal command set.",
+          quickRun: "docker run -it --rm busybox sh",
+          details: "Great for tiny test containers.",
+          alt: "alpine",
+        },
+        {
+          name: "hashicorp/vault",
+          what: "Secrets management service.",
+          goodFor: "Secure secret storage and rotation.",
+          note: "Needs careful setup.",
+          quickRun: "docker run -d -p 8200:8200 hashicorp/vault",
+          details: "Enterprise-grade secret workflows.",
+          alt: "aws secrets manager",
+        },
+      ];
+
+      const comparisonRows = [
+        {
+          task: "Start app",
+          classic: "docker run -d -p 8080:80 nginx",
+          compose: "docker compose up -d",
+          buildx: "n/a",
+        },
+        {
+          task: "Build image",
+          classic: "docker build -t app:1.0 .",
+          compose: "docker compose build",
+          buildx: "docker buildx build -t app:1.0 .",
+        },
+        {
+          task: "Multi-arch build",
+          classic: "not supported",
+          compose: "limited",
+          buildx:
+            "docker buildx build --platform linux/amd64,linux/arm64 --push",
+        },
+        {
+          task: "Show logs",
+          classic: "docker logs -f web",
+          compose: "docker compose logs -f web",
+          buildx: "n/a",
+        },
+        {
+          task: "Exec shell",
+          classic: "docker exec -it web sh",
+          compose: "docker compose exec web sh",
+          buildx: "n/a",
+        },
+        {
+          task: "Cleanup",
+          classic: "docker system prune -a",
+          compose: "docker compose down -v",
+          buildx: "docker builder prune -a",
+        },
+      ];
+
+      const learningQuizBank = [
+        {
+          q: "Best command to run multi-service app from compose file?",
+          options: [
+            "docker run",
+            "docker compose up",
+            "docker image ls",
+            "docker cp",
+          ],
+          answer: 1,
+        },
+        {
+          q: "Best for persistent DB data?",
+          options: ["tmpfs", "named volume", "container layer", "stdout"],
+          answer: 1,
+        },
+        {
+          q: "Which command builds multi-platform images?",
+          options: ["docker cp", "docker buildx", "docker exec", "docker node"],
+          answer: 1,
+        },
+        {
+          q: "How to stream container logs?",
+          options: [
+            "docker stop",
+            "docker logs -f",
+            "docker rm",
+            "docker save",
+          ],
+          answer: 1,
+        },
+        {
+          q: "What command checks image vulnerability with Docker tooling?",
+          options: [
+            "docker scout cves",
+            "docker events",
+            "docker stack ps",
+            "docker top",
+          ],
+          answer: 0,
+        },
+      ];
+
+      const labQuizBank = [
+        {
+          q: "If build gets huge, what helps most?",
+          options: [
+            "bigger VM",
+            "multi-stage build",
+            "docker stop",
+            "docker rm",
+          ],
+          answer: 1,
+        },
+        {
+          q: "For local live coding, what mount is easy?",
+          options: ["bind mount", "manifest", "secret", "event"],
+          answer: 0,
+        },
+        {
+          q: "What is best quick check for disk usage?",
+          options: [
+            "docker system df",
+            "docker top",
+            "docker start",
+            "docker node ls",
+          ],
+          answer: 0,
+        },
+      ];
+
+      const interviewQuestions = [
+        {
+          id: "basic-1",
+          level: "basic",
+          question: "What is Docker in simple words?",
+          answer:
+            "Docker is a tool that packs an app and its dependencies so it runs the same way on every machine.",
+        },
+        {
+          id: "basic-2",
+          level: "basic",
+          question: "What is the difference between an image and a container?",
+          answer:
+            "An image is a template. A container is a running instance created from that template.",
+        },
+        {
+          id: "basic-3",
+          level: "basic",
+          question: "Why do developers use Docker?",
+          answer:
+            "It removes environment mismatch problems and makes setup and deployment faster.",
+        },
+        {
+          id: "basic-4",
+          level: "basic",
+          question: "How do you check Docker version?",
+          answer: "Use docker --version or docker version.",
+        },
+        {
+          id: "basic-5",
+          level: "basic",
+          question: "What does docker pull do?",
+          answer:
+            "It downloads an image from a registry to your local machine.",
+        },
+        {
+          id: "basic-6",
+          level: "basic",
+          question: "What does docker run do?",
+          answer: "It creates and starts a container from an image.",
+        },
+        {
+          id: "basic-7",
+          level: "basic",
+          question: "How do you see running containers?",
+          answer: "Run docker ps.",
+        },
+        {
+          id: "basic-8",
+          level: "basic",
+          question: "How do you see all containers including stopped ones?",
+          answer: "Run docker ps -a.",
+        },
+        {
+          id: "basic-9",
+          level: "basic",
+          question: "How do you stop a container?",
+          answer: "Use docker stop <container_name_or_id>.",
+        },
+        {
+          id: "basic-10",
+          level: "basic",
+          question: "How do you start a stopped container?",
+          answer: "Use docker start <container_name_or_id>.",
+        },
+        {
+          id: "basic-11",
+          level: "basic",
+          question: "How do you restart a container?",
+          answer: "Use docker restart <container_name_or_id>.",
+        },
+        {
+          id: "basic-12",
+          level: "basic",
+          question: "How do you remove a stopped container?",
+          answer: "Use docker rm <container_name_or_id>.",
+        },
+        {
+          id: "basic-13",
+          level: "basic",
+          question: "How do you list local images?",
+          answer: "Use docker images or docker image ls.",
+        },
+        {
+          id: "basic-14",
+          level: "basic",
+          question: "How do you remove an image?",
+          answer: "Use docker rmi <image_name_or_id>.",
+        },
+        {
+          id: "basic-15",
+          level: "basic",
+          question: "What does -d mean in docker run?",
+          answer: "It runs the container in detached mode, in the background.",
+        },
+        {
+          id: "basic-16",
+          level: "basic",
+          question: "What does --name do in docker run?",
+          answer: "It gives a custom name to the container.",
+        },
+        {
+          id: "basic-17",
+          level: "basic",
+          question: "What does -p 8080:80 mean?",
+          answer: "It maps host port 8080 to container port 80.",
+        },
+        {
+          id: "basic-18",
+          level: "basic",
+          question: "How do you view container logs?",
+          answer: "Use docker logs <container>.",
+        },
+        {
+          id: "basic-19",
+          level: "basic",
+          question: "How do you stream logs in real time?",
+          answer: "Use docker logs -f <container>.",
+        },
+        {
+          id: "basic-20",
+          level: "basic",
+          question: "How do you run a shell inside a container?",
+          answer: "Use docker exec -it <container> sh or bash.",
+        },
+        {
+          id: "basic-21",
+          level: "basic",
+          question: "What is Docker Hub?",
+          answer:
+            "Docker Hub is a public registry to store and share Docker images.",
+        },
+        {
+          id: "basic-22",
+          level: "basic",
+          question: "What is a Docker tag?",
+          answer: "A tag is a version label for an image, like nginx:1.27.",
+        },
+        {
+          id: "basic-23",
+          level: "basic",
+          question: "Why should we avoid only latest tag in production?",
+          answer:
+            "Because latest can change unexpectedly and break deployments.",
+        },
+        {
+          id: "basic-24",
+          level: "basic",
+          question: "What does --rm in docker run do?",
+          answer: "It removes the container automatically when it exits.",
+        },
+        {
+          id: "basic-25",
+          level: "basic",
+          question: "How do you rename a container?",
+          answer: "Use docker rename old_name new_name.",
+        },
+        {
+          id: "basic-26",
+          level: "basic",
+          question: "How do you pause a container?",
+          answer: "Use docker pause <container>.",
+        },
+        {
+          id: "basic-27",
+          level: "basic",
+          question: "How do you unpause a container?",
+          answer: "Use docker unpause <container>.",
+        },
+        {
+          id: "basic-28",
+          level: "basic",
+          question: "What does docker attach do?",
+          answer:
+            "It attaches your terminal to the container main process output.",
+        },
+        {
+          id: "basic-29",
+          level: "basic",
+          question: "What is the difference between attach and exec?",
+          answer:
+            "attach connects to main process; exec starts a new command inside the container.",
+        },
+        {
+          id: "basic-30",
+          level: "basic",
+          question: "How do you get help for a Docker command?",
+          answer: "Use docker <command> --help.",
+        },
+        {
+          id: "basic-31",
+          level: "basic",
+          question: "What does docker info show?",
+          answer:
+            "It shows Docker engine details like storage driver, CPUs, memory, and more.",
+        },
+        {
+          id: "basic-32",
+          level: "basic",
+          question: "Can a container run without an image?",
+          answer: "No, every container is created from an image.",
+        },
+        {
+          id: "basic-33",
+          level: "basic",
+          question: "What is a container ID?",
+          answer: "It is a unique identifier assigned to each container.",
+        },
+        {
+          id: "basic-34",
+          level: "basic",
+          question: "Can two containers use the same host port?",
+          answer:
+            "No, one host port can be bound by only one process at a time.",
+        },
+        {
+          id: "basic-35",
+          level: "basic",
+          question: "How do you run a container interactively?",
+          answer: "Use docker run -it <image> sh or bash.",
+        },
+        {
+          id: "basic-36",
+          level: "basic",
+          question: "How do you run nginx quickly for testing?",
+          answer: "Use docker run -d -p 8080:80 nginx.",
+        },
+        {
+          id: "basic-37",
+          level: "basic",
+          question: "How do you run redis quickly for testing?",
+          answer: "Use docker run -d -p 6379:6379 redis.",
+        },
+        {
+          id: "basic-38",
+          level: "basic",
+          question: "What happens when you remove a container?",
+          answer:
+            "Container runtime data is deleted, but image remains unless removed separately.",
+        },
+        {
+          id: "basic-39",
+          level: "basic",
+          question: "How do you remove all stopped containers quickly?",
+          answer: "Use docker container prune.",
+        },
+        {
+          id: "basic-40",
+          level: "basic",
+          question: "How do you remove dangling images quickly?",
+          answer: "Use docker image prune.",
+        },
+        {
+          id: "basic-41",
+          level: "basic",
+          question: "What does docker wait do?",
+          answer:
+            "It waits for one or more containers to stop and returns exit codes.",
+        },
+        {
+          id: "basic-42",
+          level: "basic",
+          question: "Can you run multiple containers from one image?",
+          answer: "Yes, one image can create many containers.",
+        },
+        {
+          id: "basic-43",
+          level: "basic",
+          question: "What is the default network mode for containers?",
+          answer: "By default Docker uses the bridge network.",
+        },
+        {
+          id: "basic-44",
+          level: "basic",
+          question: "How do you remove a running container directly?",
+          answer: "Use docker rm -f <container>, but use carefully.",
+        },
+        {
+          id: "basic-45",
+          level: "basic",
+          question: "How do you set environment variable in docker run?",
+          answer: "Use -e KEY=value in docker run command.",
+        },
+        {
+          id: "basic-46",
+          level: "basic",
+          question: "What is container lifecycle?",
+          answer: "Create, start, run, stop, and remove.",
+        },
+        {
+          id: "basic-47",
+          level: "basic",
+          question: "How do you run a specific image version?",
+          answer: "Use image:tag like node:20-alpine.",
+        },
+        {
+          id: "basic-48",
+          level: "basic",
+          question: "Why is Docker useful for onboarding new developers?",
+          answer: "A single command can start same local stack for everyone.",
+        },
+        {
+          id: "basic-49",
+          level: "basic",
+          question: "Can Docker run on macOS and Windows?",
+          answer: "Yes, with Docker Desktop.",
+        },
+        {
+          id: "basic-50",
+          level: "basic",
+          question: "What is the first Docker skill beginners should master?",
+          answer:
+            "Running, stopping, and inspecting simple containers with logs.",
+        },
+
+        {
+          id: "medium-1",
+          level: "medium",
+          question: "What is a Docker volume?",
+          answer:
+            "A volume is persistent storage managed by Docker, independent of container lifecycle.",
+        },
+        {
+          id: "medium-2",
+          level: "medium",
+          question: "When should you use volume instead of bind mount?",
+          answer:
+            "Use volumes for stable persistent data, especially databases.",
+        },
+        {
+          id: "medium-3",
+          level: "medium",
+          question: "When should you use bind mount?",
+          answer:
+            "Use bind mounts in local development when editing files from host.",
+        },
+        {
+          id: "medium-4",
+          level: "medium",
+          question: "How do you create a named volume?",
+          answer: "Run docker volume create <name>.",
+        },
+        {
+          id: "medium-5",
+          level: "medium",
+          question: "How do you list volumes?",
+          answer: "Run docker volume ls.",
+        },
+        {
+          id: "medium-6",
+          level: "medium",
+          question: "How do you inspect volume details?",
+          answer: "Use docker volume inspect <name>.",
+        },
+        {
+          id: "medium-7",
+          level: "medium",
+          question: "How do you remove unused volumes?",
+          answer: "Use docker volume prune.",
+        },
+        {
+          id: "medium-8",
+          level: "medium",
+          question: "What is tmpfs mount?",
+          answer:
+            "tmpfs keeps data in memory only and clears on container stop.",
+        },
+        {
+          id: "medium-9",
+          level: "medium",
+          question: "What is docker cp used for?",
+          answer: "Copy files between host and container.",
+        },
+        {
+          id: "medium-10",
+          level: "medium",
+          question: "How do you inspect container metadata?",
+          answer: "Use docker inspect <container>.",
+        },
+        {
+          id: "medium-11",
+          level: "medium",
+          question: "How do you read mapped ports quickly?",
+          answer: "Use docker port <container> or docker ps.",
+        },
+        {
+          id: "medium-12",
+          level: "medium",
+          question: "What does docker stats show?",
+          answer: "It shows live CPU, memory, and network usage.",
+        },
+        {
+          id: "medium-13",
+          level: "medium",
+          question: "What does docker top show?",
+          answer: "It shows running processes inside the container.",
+        },
+        {
+          id: "medium-14",
+          level: "medium",
+          question: "What does docker diff show?",
+          answer: "It shows file changes made inside container filesystem.",
+        },
+        {
+          id: "medium-15",
+          level: "medium",
+          question: "When should docker commit be avoided?",
+          answer:
+            "Avoid it for production builds; prefer Dockerfile for repeatability.",
+        },
+        {
+          id: "medium-16",
+          level: "medium",
+          question: "What is docker save used for?",
+          answer: "Exports image as tar for offline transfer.",
+        },
+        {
+          id: "medium-17",
+          level: "medium",
+          question: "What is docker load used for?",
+          answer: "Imports image tar into local Docker image store.",
+        },
+        {
+          id: "medium-18",
+          level: "medium",
+          question: "How do you create custom network?",
+          answer: "Use docker network create <name>.",
+        },
+        {
+          id: "medium-19",
+          level: "medium",
+          question: "How do you connect existing container to network?",
+          answer: "Use docker network connect <network> <container>.",
+        },
+        {
+          id: "medium-20",
+          level: "medium",
+          question: "Why use custom bridge network?",
+          answer:
+            "It gives cleaner service isolation and DNS by container name.",
+        },
+        {
+          id: "medium-21",
+          level: "medium",
+          question: "How do you inspect network details?",
+          answer: "Use docker network inspect <network>.",
+        },
+        {
+          id: "medium-22",
+          level: "medium",
+          question: "How do you remove unused networks?",
+          answer: "Use docker network prune.",
+        },
+        {
+          id: "medium-23",
+          level: "medium",
+          question: "What does docker system df do?",
+          answer:
+            "Shows disk usage for images, containers, volumes, and build cache.",
+        },
+        {
+          id: "medium-24",
+          level: "medium",
+          question: "How do you remove stopped containers in one command?",
+          answer: "Use docker container prune.",
+        },
+        {
+          id: "medium-25",
+          level: "medium",
+          question: "What is the risk of overusing prune commands?",
+          answer:
+            "You may delete needed data or cached artifacts unexpectedly.",
+        },
+        {
+          id: "medium-26",
+          level: "medium",
+          question: "How do you update memory limit for running container?",
+          answer: "Use docker update --memory <value> <container>.",
+        },
+        {
+          id: "medium-27",
+          level: "medium",
+          question: "How do you update CPU limit for running container?",
+          answer: "Use docker update --cpus <value> <container>.",
+        },
+        {
+          id: "medium-28",
+          level: "medium",
+          question: "How do you inspect image details?",
+          answer: "Use docker image inspect <image>.",
+        },
+        {
+          id: "medium-29",
+          level: "medium",
+          question:
+            "What is difference between image inspect and container inspect?",
+          answer:
+            "Image inspect shows image metadata; container inspect shows runtime instance metadata.",
+        },
+        {
+          id: "medium-30",
+          level: "medium",
+          question: "Why use read-only mount in some cases?",
+          answer: "It prevents accidental writes to important config files.",
+        },
+        {
+          id: "medium-31",
+          level: "medium",
+          question: "How can you see container IP quickly?",
+          answer: "Use docker inspect with a format for NetworkSettings.",
+        },
+        {
+          id: "medium-32",
+          level: "medium",
+          question: "How to copy logs out of container?",
+          answer: "Use docker cp container:/path/file ./localfile.",
+        },
+        {
+          id: "medium-33",
+          level: "medium",
+          question: "What is a common volume mistake?",
+          answer: "Forgetting backup strategy for important database volumes.",
+        },
+        {
+          id: "medium-34",
+          level: "medium",
+          question: "How do you share data across two containers?",
+          answer: "Mount the same named volume in both containers.",
+        },
+        {
+          id: "medium-35",
+          level: "medium",
+          question: "What does --mount do compared to -v?",
+          answer:
+            "--mount is more explicit and easier to read for complex mounts.",
+        },
+        {
+          id: "medium-36",
+          level: "medium",
+          question: "When to use host network mode?",
+          answer:
+            "Use only when needed for performance or specific networking behavior.",
+        },
+        {
+          id: "medium-37",
+          level: "medium",
+          question: "How do you disconnect container from network?",
+          answer: "Use docker network disconnect <network> <container>.",
+        },
+        {
+          id: "medium-38",
+          level: "medium",
+          question: "How to find containers attached to a network?",
+          answer: "Use docker network inspect and check Containers section.",
+        },
+        {
+          id: "medium-39",
+          level: "medium",
+          question: "How can you keep only recent logs view?",
+          answer: "Use docker logs --tail <number> <container>.",
+        },
+        {
+          id: "medium-40",
+          level: "medium",
+          question: "How can you filter logs by time?",
+          answer: "Use docker logs --since <time> <container>.",
+        },
+        {
+          id: "medium-41",
+          level: "medium",
+          question: "When should you use docker export/import?",
+          answer:
+            "For simple filesystem snapshots, not full image metadata workflows.",
+        },
+        {
+          id: "medium-42",
+          level: "medium",
+          question: "How do you inspect storage driver impact?",
+          answer: "Use docker info and monitor disk behavior per workload.",
+        },
+        {
+          id: "medium-43",
+          level: "medium",
+          question: "How can you reduce disk usage safely?",
+          answer:
+            "Inspect first with docker system df, then prune selected resources.",
+        },
+        {
+          id: "medium-44",
+          level: "medium",
+          question: "Why are named volumes preferred for databases?",
+          answer:
+            "They are managed by Docker and avoid host path permission issues.",
+        },
+        {
+          id: "medium-45",
+          level: "medium",
+          question: "What is a good practice for bind mounts in teams?",
+          answer:
+            "Keep standard project paths and document expected host directory structure.",
+        },
+        {
+          id: "medium-46",
+          level: "medium",
+          question: "How do you check if a port mapping is active?",
+          answer: "Use docker ps and verify the Ports column.",
+        },
+        {
+          id: "medium-47",
+          level: "medium",
+          question:
+            "How can you preserve modified container into image quickly?",
+          answer: "Use docker commit, but treat as temporary workflow.",
+        },
+        {
+          id: "medium-48",
+          level: "medium",
+          question: "How to make network troubleshooting easier?",
+          answer:
+            "Use custom network names, predictable service names, and inspect commands.",
+        },
+        {
+          id: "medium-49",
+          level: "medium",
+          question: "How do you identify heavy containers?",
+          answer: "Use docker stats and compare CPU/memory usage patterns.",
+        },
+        {
+          id: "medium-50",
+          level: "medium",
+          question: "What is the best medium-level Docker habit?",
+          answer:
+            "Inspect first, then clean up carefully with targeted commands.",
+        },
+
+        {
+          id: "advanced-1",
+          level: "advanced",
+          question: "Why use Docker Compose?",
+          answer:
+            "Compose defines multi-container apps in one file, making setup repeatable and simple.",
+        },
+        {
+          id: "advanced-2",
+          level: "advanced",
+          question: "What does docker compose up --build do?",
+          answer: "It builds changed images and then starts services.",
+        },
+        {
+          id: "advanced-3",
+          level: "advanced",
+          question: "What does docker compose down -v do?",
+          answer:
+            "Stops services and removes containers, network, and named volumes.",
+        },
+        {
+          id: "advanced-4",
+          level: "advanced",
+          question: "How do you validate compose file quickly?",
+          answer: "Use docker compose config.",
+        },
+        {
+          id: "advanced-5",
+          level: "advanced",
+          question: "How do you build only one compose service?",
+          answer: "Use docker compose build <service>.",
+        },
+        {
+          id: "advanced-6",
+          level: "advanced",
+          question: "How do you pull images for compose services?",
+          answer: "Use docker compose pull.",
+        },
+        {
+          id: "advanced-7",
+          level: "advanced",
+          question: "How do you check running compose services?",
+          answer: "Use docker compose ps.",
+        },
+        {
+          id: "advanced-8",
+          level: "advanced",
+          question: "Why use multi-stage builds?",
+          answer:
+            "They reduce final image size by excluding build tools from runtime stage.",
+        },
+        {
+          id: "advanced-9",
+          level: "advanced",
+          question: "How do you speed up Docker builds?",
+          answer:
+            "Optimize Dockerfile layer order and use cache-friendly COPY steps.",
+        },
+        {
+          id: "advanced-10",
+          level: "advanced",
+          question: "Why keep dependencies install step before source copy?",
+          answer: "It preserves cache when only app code changes.",
+        },
+        {
+          id: "advanced-11",
+          level: "advanced",
+          question: "What is .dockerignore and why important?",
+          answer:
+            "It excludes unnecessary files from build context, making builds faster and safer.",
+        },
+        {
+          id: "advanced-12",
+          level: "advanced",
+          question: "How do you tag image for environment promotion?",
+          answer:
+            "Use stable tags like app:1.2.0 and app:prod after validation.",
+        },
+        {
+          id: "advanced-13",
+          level: "advanced",
+          question: "How do you push image to registry?",
+          answer: "Login first, then docker push <repo>/<image>:<tag>.",
+        },
+        {
+          id: "advanced-14",
+          level: "advanced",
+          question: "Why use immutable tags in CI?",
+          answer:
+            "Immutable tags prevent accidental overwrites and help rollback.",
+        },
+        {
+          id: "advanced-15",
+          level: "advanced",
+          question: "How do you inspect image layers?",
+          answer: "Use docker history <image>.",
+        },
+        {
+          id: "advanced-16",
+          level: "advanced",
+          question: "How do you clean build cache only?",
+          answer: "Use docker builder prune.",
+        },
+        {
+          id: "advanced-17",
+          level: "advanced",
+          question:
+            "What is the danger of docker system prune -a on shared host?",
+          answer: "It can remove resources another team still needs.",
+        },
+        {
+          id: "advanced-18",
+          level: "advanced",
+          question: "How do you run command in compose service container?",
+          answer: "Use docker compose exec <service> <cmd>.",
+        },
+        {
+          id: "advanced-19",
+          level: "advanced",
+          question: "How do you restart one compose service?",
+          answer: "Use docker compose restart <service>.",
+        },
+        {
+          id: "advanced-20",
+          level: "advanced",
+          question: "How do you remove stopped compose containers only?",
+          answer: "Use docker compose rm.",
+        },
+        {
+          id: "advanced-21",
+          level: "advanced",
+          question: "What is a good image naming convention?",
+          answer:
+            "Use registry/project/service:version format with clear semantic tags.",
+        },
+        {
+          id: "advanced-22",
+          level: "advanced",
+          question: "How do you secure registry login in CI?",
+          answer:
+            "Use secret tokens in pipeline secret store, not plain text files.",
+        },
+        {
+          id: "advanced-23",
+          level: "advanced",
+          question: "How do you keep Dockerfiles maintainable?",
+          answer:
+            "Use comments, clear stage names, and stable base image versions.",
+        },
+        {
+          id: "advanced-24",
+          level: "advanced",
+          question: "When should you choose slim vs alpine base image?",
+          answer:
+            "Use slim for compatibility, alpine for size when dependencies work.",
+        },
+        {
+          id: "advanced-25",
+          level: "advanced",
+          question: "How do you reduce image attack surface?",
+          answer:
+            "Use minimal base image and remove unnecessary tools/packages.",
+        },
+        {
+          id: "advanced-26",
+          level: "advanced",
+          question: "Why run app as non-root user in Dockerfile?",
+          answer: "It limits damage if the app is compromised.",
+        },
+        {
+          id: "advanced-27",
+          level: "advanced",
+          question: "How do you pass build arguments?",
+          answer:
+            "Use docker build --build-arg KEY=value and ARG in Dockerfile.",
+        },
+        {
+          id: "advanced-28",
+          level: "advanced",
+          question: "How do you persist database data in compose?",
+          answer: "Define named volumes and mount them in database service.",
+        },
+        {
+          id: "advanced-29",
+          level: "advanced",
+          question: "How do you isolate app and db network in compose?",
+          answer:
+            "Define custom networks and assign services to needed networks only.",
+        },
+        {
+          id: "advanced-30",
+          level: "advanced",
+          question: "How do you debug failing build layer?",
+          answer:
+            "Rebuild with --progress=plain and inspect exact failing step.",
+        },
+        {
+          id: "advanced-31",
+          level: "advanced",
+          question: "How to export image for offline deployment?",
+          answer: "Use docker save on source and docker load on destination.",
+        },
+        {
+          id: "advanced-32",
+          level: "advanced",
+          question: "How to avoid leaking secrets into images?",
+          answer:
+            "Do not use secrets in ARG/ENV final layers; use runtime secret injection.",
+        },
+        {
+          id: "advanced-33",
+          level: "advanced",
+          question: "How do you pin dependency reproducibility in Dockerfile?",
+          answer: "Use exact package versions and deterministic lock files.",
+        },
+        {
+          id: "advanced-34",
+          level: "advanced",
+          question: "Why should images be scanned before release?",
+          answer:
+            "To catch known vulnerabilities early and reduce production risk.",
+        },
+        {
+          id: "advanced-35",
+          level: "advanced",
+          question: "How do you inspect final image architecture?",
+          answer: "Use docker image inspect and check Architecture field.",
+        },
+        {
+          id: "advanced-36",
+          level: "advanced",
+          question: "What is a build context and why can it be a problem?",
+          answer:
+            "Build context is files sent to daemon; large context slows builds and can leak secrets.",
+        },
+        {
+          id: "advanced-37",
+          level: "advanced",
+          question: "How do you handle app config by environment in compose?",
+          answer:
+            "Use env files, override files, and service-specific environment sections.",
+        },
+        {
+          id: "advanced-38",
+          level: "advanced",
+          question: "How do you make container startup reliable?",
+          answer: "Use healthchecks and app retry logic for dependencies.",
+        },
+        {
+          id: "advanced-39",
+          level: "advanced",
+          question: "How do you inspect why container exited?",
+          answer: "Check docker ps -a status and docker logs for error output.",
+        },
+        {
+          id: "advanced-40",
+          level: "advanced",
+          question: "How do you keep compose files clean in large projects?",
+          answer:
+            "Split shared settings and use anchors or multiple compose files clearly.",
+        },
+        {
+          id: "advanced-41",
+          level: "advanced",
+          question: "When to use docker export/import instead of save/load?",
+          answer:
+            "Use export/import for filesystem snapshot, save/load for full image metadata.",
+        },
+        {
+          id: "advanced-42",
+          level: "advanced",
+          question: "How do you debug DNS issues between containers?",
+          answer:
+            "Verify same network, service names, and test with ping/nslookup inside container.",
+        },
+        {
+          id: "advanced-43",
+          level: "advanced",
+          question: "How do you keep container logs manageable?",
+          answer: "Use log rotation options and central logging systems.",
+        },
+        {
+          id: "advanced-44",
+          level: "advanced",
+          question: "How do resource limits improve reliability?",
+          answer: "They stop one container from consuming all host resources.",
+        },
+        {
+          id: "advanced-45",
+          level: "advanced",
+          question: "How do you ensure same image in all environments?",
+          answer:
+            "Promote the same immutable tag from dev to staging to production.",
+        },
+        {
+          id: "advanced-46",
+          level: "advanced",
+          question: "How do you verify compose uses the expected image tag?",
+          answer:
+            "Use docker compose config and inspect effective image fields.",
+        },
+        {
+          id: "advanced-47",
+          level: "advanced",
+          question: "How do you rollback quickly after bad deploy?",
+          answer: "Retag and redeploy last known good image version.",
+        },
+        {
+          id: "advanced-48",
+          level: "advanced",
+          question: "How do you avoid huge final image from builder tools?",
+          answer: "Use multi-stage builds and copy only runtime artifacts.",
+        },
+        {
+          id: "advanced-49",
+          level: "advanced",
+          question: "What is an advanced Docker skill interviewers like?",
+          answer:
+            "Explaining clear image build strategy and production-safe compose patterns.",
+        },
+        {
+          id: "advanced-50",
+          level: "advanced",
+          question: "What is your default advanced Docker checklist?",
+          answer:
+            "Pinned tags, small image, non-root user, healthcheck, scan pass, and clean compose config.",
+        },
+
+        {
+          id: "ultra-pro-1",
+          level: "ultra-pro",
+          question: "What problem does docker buildx solve?",
+          answer:
+            "It supports advanced builders, cache control, and multi-platform image builds.",
+        },
+        {
+          id: "ultra-pro-2",
+          level: "ultra-pro",
+          question: "How do you build for amd64 and arm64 together?",
+          answer:
+            "Use docker buildx build --platform linux/amd64,linux/arm64 ...",
+        },
+        {
+          id: "ultra-pro-3",
+          level: "ultra-pro",
+          question: "What is docker context used for?",
+          answer:
+            "It switches Docker CLI between different engines or remote environments.",
+        },
+        {
+          id: "ultra-pro-4",
+          level: "ultra-pro",
+          question: "What is docker manifest for?",
+          answer: "It manages and inspects multi-architecture image manifests.",
+        },
+        {
+          id: "ultra-pro-5",
+          level: "ultra-pro",
+          question: "What does docker scout do?",
+          answer: "It scans images for vulnerabilities and security insights.",
+        },
+        {
+          id: "ultra-pro-6",
+          level: "ultra-pro",
+          question: "Why is multi-arch image useful in modern teams?",
+          answer:
+            "One image reference works on cloud VMs, developer laptops, and ARM servers.",
+        },
+        {
+          id: "ultra-pro-7",
+          level: "ultra-pro",
+          question: "How do you push buildx output directly to registry?",
+          answer: "Use docker buildx build --push with target tag.",
+        },
+        {
+          id: "ultra-pro-8",
+          level: "ultra-pro",
+          question: "How do you load buildx output into local Docker?",
+          answer:
+            "Use docker buildx build --load for single-platform local usage.",
+        },
+        {
+          id: "ultra-pro-9",
+          level: "ultra-pro",
+          question: "What is buildx bake?",
+          answer:
+            "Bake runs grouped build targets from a declarative build file.",
+        },
+        {
+          id: "ultra-pro-10",
+          level: "ultra-pro",
+          question: "When do you use remote BuildKit builder?",
+          answer:
+            "Use it for faster CI builds and shared build cache across runners.",
+        },
+        {
+          id: "ultra-pro-11",
+          level: "ultra-pro",
+          question: "What is docker swarm init?",
+          answer: "It initializes swarm mode on a Docker engine.",
+        },
+        {
+          id: "ultra-pro-12",
+          level: "ultra-pro",
+          question: "What is the manager role in swarm?",
+          answer:
+            "Manager controls cluster state, scheduling, and orchestration decisions.",
+        },
+        {
+          id: "ultra-pro-13",
+          level: "ultra-pro",
+          question: "What is worker node in swarm?",
+          answer: "Worker executes tasks assigned by swarm manager.",
+        },
+        {
+          id: "ultra-pro-14",
+          level: "ultra-pro",
+          question: "How do you list swarm nodes?",
+          answer: "Use docker node ls.",
+        },
+        {
+          id: "ultra-pro-15",
+          level: "ultra-pro",
+          question: "How do you drain a node for maintenance?",
+          answer: "Use docker node update --availability drain <node>.",
+        },
+        {
+          id: "ultra-pro-16",
+          level: "ultra-pro",
+          question: "What is docker service scale used for?",
+          answer: "It changes replica count for a swarm service.",
+        },
+        {
+          id: "ultra-pro-17",
+          level: "ultra-pro",
+          question: "What is docker service update used for?",
+          answer:
+            "It updates service image, env, limits, or other settings with rolling behavior.",
+        },
+        {
+          id: "ultra-pro-18",
+          level: "ultra-pro",
+          question: "How do you deploy compose file in swarm?",
+          answer: "Use docker stack deploy -c compose.yml <stack_name>.",
+        },
+        {
+          id: "ultra-pro-19",
+          level: "ultra-pro",
+          question: "What is docker secret in swarm?",
+          answer:
+            "Secure mechanism to provide sensitive data to services at runtime.",
+        },
+        {
+          id: "ultra-pro-20",
+          level: "ultra-pro",
+          question: "What is docker config in swarm?",
+          answer:
+            "It stores non-sensitive config files and distributes them to services.",
+        },
+        {
+          id: "ultra-pro-21",
+          level: "ultra-pro",
+          question:
+            "Why prefer secrets over environment variables for passwords?",
+          answer:
+            "Secrets are better controlled and less exposed in process listings.",
+        },
+        {
+          id: "ultra-pro-22",
+          level: "ultra-pro",
+          question: "What does docker trust provide?",
+          answer:
+            "It provides image signing and verification to improve supply-chain integrity.",
+        },
+        {
+          id: "ultra-pro-23",
+          level: "ultra-pro",
+          question: "How do you observe Docker daemon activity in real time?",
+          answer: "Use docker events with suitable filters.",
+        },
+        {
+          id: "ultra-pro-24",
+          level: "ultra-pro",
+          question: "What are Docker plugins generally used for?",
+          answer:
+            "Plugins extend Docker for storage, networking, and logging integrations.",
+        },
+        {
+          id: "ultra-pro-25",
+          level: "ultra-pro",
+          question: "What is a common multi-arch deployment pitfall?",
+          answer:
+            "Building only one architecture and failing on ARM runtime nodes.",
+        },
+        {
+          id: "ultra-pro-26",
+          level: "ultra-pro",
+          question: "How do you inspect manifest platforms?",
+          answer: "Use docker manifest inspect and read platform entries.",
+        },
+        {
+          id: "ultra-pro-27",
+          level: "ultra-pro",
+          question: "How do you keep buildx cache efficient in CI?",
+          answer:
+            "Use cache-to and cache-from with shared registry or dedicated cache backend.",
+        },
+        {
+          id: "ultra-pro-28",
+          level: "ultra-pro",
+          question: "Why is SBOM useful for container security?",
+          answer:
+            "It lists package components, helping audit and vulnerability tracking.",
+        },
+        {
+          id: "ultra-pro-29",
+          level: "ultra-pro",
+          question: "How do you reduce blast radius in swarm services?",
+          answer:
+            "Use secrets, least privilege, resource limits, and isolated networks.",
+        },
+        {
+          id: "ultra-pro-30",
+          level: "ultra-pro",
+          question: "How do you perform safer rolling updates?",
+          answer:
+            "Set update parallelism and delay, then monitor health during rollout.",
+        },
+        {
+          id: "ultra-pro-31",
+          level: "ultra-pro",
+          question: "What is docker checkpoint conceptually?",
+          answer:
+            "It captures runtime process state for restore in special scenarios.",
+        },
+        {
+          id: "ultra-pro-32",
+          level: "ultra-pro",
+          question: "When is checkpoint not a good default approach?",
+          answer:
+            "Most app deployments use stateless design and rolling updates instead.",
+        },
+        {
+          id: "ultra-pro-33",
+          level: "ultra-pro",
+          question: "How do you secure remote Docker contexts?",
+          answer: "Use SSH contexts and strict key management.",
+        },
+        {
+          id: "ultra-pro-34",
+          level: "ultra-pro",
+          question: "How do you separate build and runtime concerns at scale?",
+          answer:
+            "Use dedicated build pipeline with signed, scanned image promotion.",
+        },
+        {
+          id: "ultra-pro-35",
+          level: "ultra-pro",
+          question:
+            "How do you verify image provenance in enterprise workflow?",
+          answer: "Use signatures, attestations, and registry policy checks.",
+        },
+        {
+          id: "ultra-pro-36",
+          level: "ultra-pro",
+          question: "Why treat container images as immutable artifacts?",
+          answer:
+            "Immutability gives predictable deployments and easier incident rollback.",
+        },
+        {
+          id: "ultra-pro-37",
+          level: "ultra-pro",
+          question: "What should you monitor in swarm clusters?",
+          answer:
+            "Node health, service replicas, resource usage, and update failure events.",
+        },
+        {
+          id: "ultra-pro-38",
+          level: "ultra-pro",
+          question: "How do you recover from failed service update?",
+          answer:
+            "Rollback to last stable image and verify service health quickly.",
+        },
+        {
+          id: "ultra-pro-39",
+          level: "ultra-pro",
+          question: "How do secrets rotate safely in swarm?",
+          answer:
+            "Create new secret, update service to use it, then remove old secret.",
+        },
+        {
+          id: "ultra-pro-40",
+          level: "ultra-pro",
+          question: "How do you avoid tag drift in multi-team pipelines?",
+          answer: "Use immutable digest references and protected release tags.",
+        },
+        {
+          id: "ultra-pro-41",
+          level: "ultra-pro",
+          question: "How do you ensure reproducible buildx builds?",
+          answer: "Pin base image digests and lock dependency versions.",
+        },
+        {
+          id: "ultra-pro-42",
+          level: "ultra-pro",
+          question:
+            "How do you use docker context in disaster recovery drills?",
+          answer:
+            "Switch contexts to standby environment and validate same deployment commands.",
+        },
+        {
+          id: "ultra-pro-43",
+          level: "ultra-pro",
+          question: "What is a good policy for vulnerability exceptions?",
+          answer:
+            "Time-bound exceptions with owner, reason, and remediation deadline.",
+        },
+        {
+          id: "ultra-pro-44",
+          level: "ultra-pro",
+          question: "How do you prevent accidental secret leaks in logs?",
+          answer:
+            "Mask sensitive values and avoid printing environment variables directly.",
+        },
+        {
+          id: "ultra-pro-45",
+          level: "ultra-pro",
+          question: "How can you improve supply-chain trust beyond scans?",
+          answer:
+            "Combine scans with signed images and controlled promotion gates.",
+        },
+        {
+          id: "ultra-pro-46",
+          level: "ultra-pro",
+          question:
+            "How do you troubleshoot swarm service not reaching desired replicas?",
+          answer:
+            "Check node availability, constraints, image pull access, and service events.",
+        },
+        {
+          id: "ultra-pro-47",
+          level: "ultra-pro",
+          question: "How do you minimize downtime for critical updates?",
+          answer: "Use canary or phased rolling updates with readiness checks.",
+        },
+        {
+          id: "ultra-pro-48",
+          level: "ultra-pro",
+          question:
+            "What is the difference between scan result and runtime risk?",
+          answer:
+            "Scan result shows known CVEs; runtime risk also depends on exposure and privileges.",
+        },
+        {
+          id: "ultra-pro-49",
+          level: "ultra-pro",
+          question: "What is one ultra-pro Docker habit interviewers value?",
+          answer:
+            "Clear strategy for secure image lifecycle from build to production rollout.",
+        },
+        {
+          id: "ultra-pro-50",
+          level: "ultra-pro",
+          question: "What is your final ultra-pro Docker checklist?",
+          answer:
+            "Pinned digest, signed image, scan pass, non-root runtime, secrets policy, monitored rollout, rollback tested.",
+        },
+      ];
+
+      const levelMeta = {
+        all: { label: "All", color: "bg-slate-200 text-slate-800" },
+        basic: { label: "Basic", color: "bg-emerald-200 text-emerald-900" },
+        medium: { label: "Medium", color: "bg-sky-200 text-sky-900" },
+        advanced: { label: "Advanced", color: "bg-amber-200 text-amber-900" },
+        "ultra-pro": { label: "Ultra Pro", color: "bg-rose-200 text-rose-900" },
+      };
+
+      const conceptCategories = [
+        "core",
+        "storage",
+        "networking",
+        "security",
+        "scaling",
+      ];
+      const pageTabs = [
+        { key: "commands", label: "Commands" },
+        { key: "concepts", label: "Concepts" },
+        { key: "images", label: "Images" },
+        { key: "learning", label: "Learning Path" },
+        { key: "compare", label: "Compare" },
+        { key: "interview", label: "Interview Prep" },
+        { key: "funlab", label: "Fun Lab" },
+      ];
+
+      const state = {
+        activePage: "commands",
+        activeLevel: "all",
+        search: "",
+        activeConceptCategory: "core",
+        favorites: [],
+        learning: {
+          lessonIndex: 0,
+          completed: new Set(),
+          quizIndex: 0,
+          quizScore: 0,
+          answered: false,
+        },
+        interview: {
+          level: "all",
+          search: "",
+          page: 1,
+          pageSize: 20,
+        },
+        lab: {
+          drillIndex: 0,
+          quizIndex: 0,
+          quizScore: 0,
+          answered: false,
+        },
+      };
+
+      const learningPath = [...dockerCommands].sort((a, b) => {
+        const rank = { basic: 1, medium: 2, advanced: 3, "ultra-pro": 4 };
+        return rank[a.level] - rank[b.level];
+      });
+
+      const el = {
+        quickStats: document.getElementById("quickStats"),
+        mainTabs: document.getElementById("mainTabs"),
+        levelFilters: document.getElementById("levelFilters"),
+        searchInput: document.getElementById("searchInput"),
+        commandGrid: document.getElementById("commandGrid"),
+        conceptTabs: document.getElementById("conceptTabs"),
+        conceptGrid: document.getElementById("conceptGrid"),
+        imageGrid: document.getElementById("imageGrid"),
+        pathCard: document.getElementById("pathCard"),
+        learningQuiz: document.getElementById("learningQuiz"),
+        progressText: document.getElementById("pathProgressText"),
+        progressBar: document.getElementById("pathProgressBar"),
+        badges: document.getElementById("badges"),
+        comparisonBody: document.getElementById("comparisonBody"),
+        interviewLevelFilters: document.getElementById("interviewLevelFilters"),
+        interviewSearch: document.getElementById("interviewSearch"),
+        interviewCount: document.getElementById("interviewCount"),
+        interviewList: document.getElementById("interviewList"),
+        mustKnowInterviewList: document.getElementById("mustKnowInterviewList"),
+        interviewPageInfo: document.getElementById("interviewPageInfo"),
+        drillCard: document.getElementById("drillCard"),
+        labQuiz: document.getElementById("labQuiz"),
+        favoritesList: document.getElementById("favoritesList"),
+      };
+
+      function byLevelCount(level) {
+        return dockerCommands.filter((item) => item.level === level).length;
+      }
+
+      function copyText(text, btn) {
+        function done() {
+          btn.textContent = "Copied";
+          btn.classList.add("copy-ok");
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copy-ok");
+          }, 900);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      }
+
+      function saveState() {
+        const payload = {
+          favorites: state.favorites,
+          learningCompleted: [...state.learning.completed],
+          learningQuizScore: state.learning.quizScore,
+          labQuizScore: state.lab.quizScore,
+          theme: document.body.classList.contains("dark") ? "dark" : "light",
+        };
+        localStorage.setItem("dockerverse-state", JSON.stringify(payload));
+      }
+
+      function loadState() {
+        const raw = localStorage.getItem("dockerverse-state");
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          state.favorites = parsed.favorites || [];
+          state.learning.completed = new Set(parsed.learningCompleted || []);
+          state.learning.quizScore = parsed.learningQuizScore || 0;
+          state.lab.quizScore = parsed.labQuizScore || 0;
+          document.body.classList.toggle("dark", parsed.theme === "dark");
+        } catch (e) {
+          console.warn("state parse failed", e);
+        }
+      }
+
+      function renderTabs() {
+        el.mainTabs.innerHTML = pageTabs
+          .map((t) => {
+            const active = state.activePage === t.key;
+            return `<button class="px-4 py-2 rounded-full font-bold border-2 ${active ? "bg-slate-900 text-white border-slate-900" : "bg-white border-slate-300 text-slate-900"}" data-page="${t.key}">${t.label}</button>`;
+          })
+          .join("");
+
+        document.querySelectorAll(".page-section").forEach((section) => {
+          const key = section.id.replace("page-", "");
+          section.classList.toggle("hidden-page", key !== state.activePage);
+        });
+      }
+
+      function renderStats() {
+        const done = state.learning.completed.size;
+        const total = learningPath.length;
+        const data = [
+          { title: "Basic", val: byLevelCount("basic"), cls: "bg-emerald-100" },
+          { title: "Medium", val: byLevelCount("medium"), cls: "bg-sky-100" },
+          {
+            title: "Advanced",
+            val: byLevelCount("advanced"),
+            cls: "bg-amber-100",
+          },
+          {
+            title: "Ultra",
+            val: byLevelCount("ultra-pro"),
+            cls: "bg-rose-100",
+          },
+          { title: "Done", val: `${done}/${total}`, cls: "bg-cyan-100" },
+          {
+            title: "Interview",
+            val: interviewQuestions.length,
+            cls: "bg-indigo-100",
+          },
+        ];
+        el.quickStats.innerHTML = data
+          .map(
+            (d) =>
+              `<div class="${d.cls} rounded-2xl p-3 text-center border border-slate-200"><p class="text-xs uppercase tracking-wide text-slate-600">${d.title}</p><p class="text-2xl font-extrabold text-slate-900">${d.val}</p></div>`,
+          )
+          .join("");
+      }
+
+      function renderLevelFilters() {
+        const levels = ["all", "basic", "medium", "advanced", "ultra-pro"];
+        el.levelFilters.innerHTML = levels
+          .map((level) => {
+            const active = state.activeLevel === level;
+            return `<button class="px-4 py-2 rounded-full font-bold border-2 ${levelMeta[level].color} ${active ? "border-slate-900" : "border-transparent"}" data-filter="${level}">${levelMeta[level].label}</button>`;
+          })
+          .join("");
+      }
+
+      function filteredCommands() {
+        const s = state.search.trim().toLowerCase();
+        return dockerCommands.filter((c) => {
+          const levelOk =
+            state.activeLevel === "all" || c.level === state.activeLevel;
+          const blob =
+            `${c.command} ${c.explain} ${c.examples.join(" ")} ${c.alternatives.join(" ")}`.toLowerCase();
+          return levelOk && (!s || blob.includes(s));
+        });
+      }
+
+      function renderCommands() {
+        const list = filteredCommands();
+        if (!list.length) {
+          el.commandGrid.innerHTML = `<div class="sm:col-span-2 xl:col-span-3 card rounded-2xl p-8 text-center muted">No command matches this filter.</div>`;
+          return;
+        }
+        el.commandGrid.innerHTML = list
+          .map(
+            (c) => `
+          <article class="command-card card rounded-3xl p-5">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-lg font-black">${c.command}</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase ${levelMeta[c.level].color}">${levelMeta[c.level].label}</span>
+            </div>
+            <p class="mt-3 muted"><span class="font-bold">Simple:</span> ${c.explain}</p>
+            <div class="mt-3 rounded-xl bg-emerald-50 p-3 border border-emerald-100">
+              <p class="text-xs uppercase tracking-wide font-bold text-emerald-800">Examples</p>
+              <div class="mt-2 space-y-2">${c.examples.map((line) => `<div class="flex items-start gap-2 rounded-lg p-2 border border-emerald-100 bg-white/90"><code class="text-sm text-emerald-900 break-all flex-1">${line}</code><button class="text-xs px-2 py-1 rounded bg-emerald-700 text-white font-semibold" data-copy="${line.replace(/"/g, "&quot;")}">Copy</button></div>`).join("")}</div>
+            </div>
+            <div class="mt-3 rounded-xl bg-sky-50 p-3 border border-sky-100">
+              <p class="text-xs uppercase tracking-wide font-bold text-sky-800">Alternatives</p>
+              <div class="mt-2 space-y-2">${c.alternatives.map((line) => `<div class="flex items-start gap-2 rounded-lg p-2 border border-sky-100 bg-white/90"><code class="text-sm text-sky-900 break-all flex-1">${line}</code><button class="text-xs px-2 py-1 rounded bg-sky-700 text-white font-semibold" data-copy="${line.replace(/"/g, "&quot;")}">Copy</button></div>`).join("")}</div>
+            </div>
+            <button class="no-print mt-3 px-3 py-1 rounded-full text-xs font-bold bg-amber-200 text-amber-900" data-favorite="${c.command}">Add Favorite</button>
+          </article>
+        `,
+          )
+          .join("");
+      }
+
+      function renderConceptTabs() {
+        el.conceptTabs.innerHTML = conceptCategories
+          .map((cat) => {
+            const active = state.activeConceptCategory === cat;
+            return `<button class="px-4 py-2 rounded-full font-bold border-2 ${active ? "bg-cyan-800 text-white border-cyan-800" : "bg-white border-slate-300 text-slate-900"}" data-concept-tab="${cat}">${cat[0].toUpperCase()}${cat.slice(1)}</button>`;
+          })
+          .join("");
+      }
+
+      function renderConcepts() {
+        const list = dockerConcepts.filter(
+          (c) => c.category === state.activeConceptCategory,
+        );
+        el.conceptGrid.innerHTML = list
+          .map(
+            (c) =>
+              `<article class="card rounded-2xl p-4"><h3 class="font-black text-lg">${c.emoji} ${c.title}</h3><p class="mt-2 muted"><span class="font-bold">Easy:</span> ${c.easy}</p><p class="mt-2 text-sm muted"><span class="font-bold">Why:</span> ${c.why}</p><p class="mt-2 text-sm muted"><span class="font-bold">Watch:</span> ${c.watch}</p><p class="mt-2 text-sm muted"><span class="font-bold">Example:</span> ${c.example}</p></article>`,
+          )
+          .join("");
+      }
+
+      function renderImages() {
+        el.imageGrid.innerHTML = popularImages
+          .map(
+            (img) => `
+          <article class="card rounded-2xl p-4">
+            <h3 class="font-black text-lg">${img.name}</h3>
+            <p class="mt-2 muted"><span class="font-bold">What:</span> ${img.what}</p>
+            <p class="mt-2 muted"><span class="font-bold">Good for:</span> ${img.goodFor}</p>
+            <p class="mt-2 text-sm muted"><span class="font-bold">Know:</span> ${img.note}</p>
+            <p class="mt-2 text-sm muted"><span class="font-bold">More:</span> ${img.details}</p>
+            <p class="mt-2 text-sm muted"><span class="font-bold">Alt:</span> ${img.alt}</p>
+            <div class="mt-2 flex items-start gap-2"><code class="text-xs text-cyan-800 break-all flex-1">${img.quickRun}</code><button class="text-xs px-2 py-1 rounded bg-cyan-700 text-white font-semibold" data-copy="${img.quickRun.replace(/"/g, "&quot;")}">Copy</button></div>
+          </article>
+        `,
+          )
+          .join("");
+      }
+
+      function getLevelCompletion(level) {
+        const levelItems = learningPath.filter((item) => item.level === level);
+        const done = levelItems.filter((item) =>
+          state.learning.completed.has(item.command),
+        ).length;
+        return { done, total: levelItems.length };
+      }
+
+      function renderLearningProgress() {
+        const done = state.learning.completed.size;
+        const total = learningPath.length;
+        const percent = Math.round((done / total) * 100);
+        el.progressText.textContent = `${percent}% (${done}/${total})`;
+        el.progressBar.style.width = `${percent}%`;
+
+        const levels = ["basic", "medium", "advanced", "ultra-pro"];
+        el.badges.innerHTML = levels
+          .map((level) => {
+            const comp = getLevelCompletion(level);
+            const doneLevel = comp.done === comp.total;
+            return `<span class="px-3 py-1 rounded-full text-xs font-bold ${doneLevel ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"}">${levelMeta[level].label}: ${comp.done}/${comp.total}</span>`;
+          })
+          .join("");
+      }
+
+      function renderLesson() {
+        const item = learningPath[state.learning.lessonIndex];
+        const isDone = state.learning.completed.has(item.command);
+        el.pathCard.innerHTML = `
+        <p class="text-xs uppercase tracking-wide font-bold text-cyan-700">Lesson ${state.learning.lessonIndex + 1}/${learningPath.length} • ${levelMeta[item.level].label}</p>
+        <h3 class="mt-1 text-2xl font-black">${item.command}</h3>
+        <p class="mt-2 muted">${item.explain}</p>
+        <div class="mt-3 rounded-xl bg-emerald-50 p-3 border border-emerald-100">
+          <p class="text-xs uppercase font-bold text-emerald-800">Example</p>
+          <div class="mt-2 flex gap-2 items-start"><code class="text-sm text-emerald-900 break-all flex-1">${item.examples[0]}</code><button class="text-xs px-2 py-1 rounded bg-emerald-700 text-white font-semibold" data-copy="${item.examples[0].replace(/"/g, "&quot;")}">Copy</button></div>
+        </div>
+        <p class="mt-3 text-sm font-semibold ${isDone ? "text-emerald-700" : "text-slate-500"}">${isDone ? "Completed" : "Not completed yet"}</p>
+      `;
+      }
+
+      function renderLearningQuiz() {
+        const q = learningQuizBank[state.learning.quizIndex];
+        el.learningQuiz.innerHTML = `
+        <p class="text-xs uppercase tracking-wide font-bold text-indigo-700">Quiz ${state.learning.quizIndex + 1}/${learningQuizBank.length} • Score ${state.learning.quizScore}</p>
+        <h3 class="mt-1 text-lg font-black">${q.q}</h3>
+        <div class="mt-3 space-y-2">${q.options.map((opt, idx) => `<button class="w-full text-left rounded-xl border-2 border-slate-300 px-3 py-2 text-sm hover:border-indigo-500" data-learning-quiz-option="${idx}">${opt}</button>`).join("")}</div>
+        <p id="learningQuizFeedback" class="mt-3 text-sm font-bold"></p>
+      `;
+      }
+
+      function renderComparison() {
+        el.comparisonBody.innerHTML = comparisonRows
+          .map(
+            (row) =>
+              `<tr><td class="p-3 border border-slate-300 font-semibold">${row.task}</td><td class="p-3 border border-slate-300"><code>${row.classic}</code></td><td class="p-3 border border-slate-300"><code>${row.compose}</code></td><td class="p-3 border border-slate-300"><code>${row.buildx}</code></td></tr>`,
+          )
+          .join("");
+      }
+
+      function renderDrill() {
+        const item = learningPath[state.lab.drillIndex];
+        el.drillCard.innerHTML = `
+        <p class="text-xs uppercase tracking-wide font-bold text-emerald-700">Drill ${state.lab.drillIndex + 1}/${learningPath.length}</p>
+        <h3 class="mt-1 text-xl font-black">${item.command}</h3>
+        <p class="mt-2 muted">${item.explain}</p>
+        <div class="mt-3 rounded-xl bg-amber-50 p-3 border border-amber-100">
+          <p class="text-xs uppercase font-bold text-amber-800">Try This</p>
+          <div class="mt-2 flex gap-2 items-start"><code class="text-sm text-amber-900 break-all flex-1">${item.examples[0]}</code><button class="text-xs px-2 py-1 rounded bg-amber-700 text-white font-semibold" data-copy="${item.examples[0].replace(/"/g, "&quot;")}">Copy</button></div>
+        </div>
+      `;
+      }
+
+      function renderLabQuiz() {
+        const q = labQuizBank[state.lab.quizIndex];
+        el.labQuiz.innerHTML = `
+        <p class="text-xs uppercase tracking-wide font-bold text-pink-700">Fun Quiz ${state.lab.quizIndex + 1}/${labQuizBank.length} • Score ${state.lab.quizScore}</p>
+        <h3 class="mt-1 text-lg font-black">${q.q}</h3>
+        <div class="mt-3 space-y-2">${q.options.map((opt, idx) => `<button class="w-full text-left rounded-xl border-2 border-slate-300 px-3 py-2 text-sm hover:border-pink-500" data-lab-quiz-option="${idx}">${opt}</button>`).join("")}</div>
+        <p id="labQuizFeedback" class="mt-3 text-sm font-bold"></p>
+      `;
+      }
+
+      function renderFavorites() {
+        if (!state.favorites.length) {
+          el.favoritesList.innerHTML = `<p class="text-sm muted">No favorites yet.</p>`;
+          return;
+        }
+        el.favoritesList.innerHTML = state.favorites
+          .map(
+            (fav) =>
+              `<div class="flex items-center justify-between rounded-lg border border-slate-300 px-3 py-2"><span class="font-semibold text-sm">${fav}</span><button class="text-xs px-2 py-1 rounded bg-rose-600 text-white" data-remove-favorite="${fav}">Remove</button></div>`,
+          )
+          .join("");
+      }
+
+      const mustKnowInterviewIds = [
+        "basic-1",
+        "basic-2",
+        "basic-6",
+        "basic-17",
+        "basic-20",
+        "medium-1",
+        "medium-3",
+        "medium-10",
+        "medium-18",
+        "medium-23",
+        "advanced-1",
+        "advanced-8",
+        "advanced-11",
+        "advanced-13",
+        "advanced-26",
+        "ultra-pro-1",
+        "ultra-pro-2",
+        "ultra-pro-5",
+        "ultra-pro-19",
+        "ultra-pro-22",
+      ];
+
+      function interviewFiltered() {
+        const search = state.interview.search.trim().toLowerCase();
+        return interviewQuestions.filter((q) => {
+          const levelOk =
+            state.interview.level === "all" ||
+            q.level === state.interview.level;
+          const searchOk =
+            !search ||
+            `${q.question} ${q.answer}`.toLowerCase().includes(search);
+          return levelOk && searchOk;
+        });
+      }
+
+      function renderMustKnowInterview() {
+        const questionMap = new Map(interviewQuestions.map((q) => [q.id, q]));
+        const list = mustKnowInterviewIds
+          .map((id) => questionMap.get(id))
+          .filter(Boolean);
+
+        el.mustKnowInterviewList.innerHTML = list
+          .map(
+            (qa) => `
+          <article class="rounded-xl border border-cyan-200 bg-white/90 p-3">
+            <p class="inline-block px-2 py-1 rounded-full text-xs font-bold ${levelMeta[qa.level].color}">${levelMeta[qa.level].label}</p>
+            <h4 class="mt-2 font-bold text-slate-900">${qa.question}</h4>
+            <p class="mt-1 text-sm text-slate-700">${qa.answer}</p>
+          </article>
+        `,
+          )
+          .join("");
+      }
+
+      function renderInterviewLevelFilters() {
+        const levels = ["all", "basic", "medium", "advanced", "ultra-pro"];
+        el.interviewLevelFilters.innerHTML = levels
+          .map((level) => {
+            const active = state.interview.level === level;
+            return `<button class="px-4 py-2 rounded-full font-bold border-2 ${levelMeta[level].color} ${active ? "border-slate-900" : "border-transparent"}" data-interview-level="${level}">${levelMeta[level].label}</button>`;
+          })
+          .join("");
+      }
+
+      function renderInterviewList() {
+        const list = interviewFiltered();
+        const totalPages = Math.max(
+          1,
+          Math.ceil(list.length / state.interview.pageSize),
+        );
+        if (state.interview.page > totalPages)
+          state.interview.page = totalPages;
+        const start = (state.interview.page - 1) * state.interview.pageSize;
+        const pageItems = list.slice(start, start + state.interview.pageSize);
+
+        el.interviewCount.textContent = `Showing ${pageItems.length} of ${list.length} questions (Total bank: ${interviewQuestions.length}).`;
+        el.interviewPageInfo.textContent = `Page ${state.interview.page} / ${totalPages}`;
+
+        if (!pageItems.length) {
+          el.interviewList.innerHTML = `<article class="card rounded-2xl p-4"><p class="muted">No interview questions match this filter.</p></article>`;
+          return;
+        }
+
+        el.interviewList.innerHTML = pageItems
+          .map(
+            (qa, idx) => `
+          <article class="card rounded-2xl p-4">
+            <p class="text-xs uppercase font-bold ${levelMeta[qa.level].color} inline-block px-2 py-1 rounded-full">${levelMeta[qa.level].label}</p>
+            <h3 class="mt-2 font-black">${start + idx + 1}. ${qa.question}</h3>
+            <p class="mt-2 muted"><span class="font-bold">Easy answer:</span> ${qa.answer}</p>
+          </article>
+        `,
+          )
+          .join("");
+      }
+
+      function exportJSON() {
+        const payload = {
+          createdAt: new Date().toISOString(),
+          favorites: state.favorites,
+          learning: {
+            completedLessons: [...state.learning.completed],
+            score: state.learning.quizScore,
+            completionPercent: Math.round(
+              (state.learning.completed.size / learningPath.length) * 100,
+            ),
+          },
+          interview: {
+            totalQuestions: interviewQuestions.length,
+          },
+          funLab: {
+            score: state.lab.quizScore,
+          },
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "docker-learning-progress.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportInterviewJSON() {
+        const filtered = interviewFiltered();
+        const payload = {
+          createdAt: new Date().toISOString(),
+          count: filtered.length,
+          level: state.interview.level,
+          questions: filtered,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "docker-interview-prep.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+        saveState();
+      }
+
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+
+        if (t.dataset.page) {
+          state.activePage = t.dataset.page;
+          renderTabs();
+        }
+
+        if (t.dataset.filter) {
+          state.activeLevel = t.dataset.filter;
+          renderLevelFilters();
+          renderCommands();
+        }
+
+        if (t.dataset.conceptTab) {
+          state.activeConceptCategory = t.dataset.conceptTab;
+          renderConceptTabs();
+          renderConcepts();
+        }
+
+        if (t.dataset.interviewLevel) {
+          state.interview.level = t.dataset.interviewLevel;
+          state.interview.page = 1;
+          renderInterviewLevelFilters();
+          renderInterviewList();
+        }
+
+        if (t.dataset.copy) {
+          copyText(t.dataset.copy, t);
+        }
+
+        if (t.dataset.favorite) {
+          if (!state.favorites.includes(t.dataset.favorite)) {
+            state.favorites.push(t.dataset.favorite);
+            renderFavorites();
+            saveState();
+          }
+        }
+
+        if (t.dataset.removeFavorite) {
+          state.favorites = state.favorites.filter(
+            (f) => f !== t.dataset.removeFavorite,
+          );
+          renderFavorites();
+          saveState();
+        }
+
+        if (t.dataset.learningQuizOption && !state.learning.answered) {
+          const idx = Number(t.dataset.learningQuizOption);
+          const q = learningQuizBank[state.learning.quizIndex];
+          const feedback = document.getElementById("learningQuizFeedback");
+          if (idx === q.answer) {
+            state.learning.quizScore += 1;
+            feedback.textContent = "Correct";
+            feedback.className = "mt-3 text-sm font-bold text-emerald-600";
+          } else {
+            feedback.textContent = "Not correct";
+            feedback.className = "mt-3 text-sm font-bold text-rose-600";
+          }
+          state.learning.answered = true;
+          saveState();
+        }
+
+        if (t.dataset.labQuizOption && !state.lab.answered) {
+          const idx = Number(t.dataset.labQuizOption);
+          const q = labQuizBank[state.lab.quizIndex];
+          const feedback = document.getElementById("labQuizFeedback");
+          if (idx === q.answer) {
+            state.lab.quizScore += 1;
+            feedback.textContent = "Correct";
+            feedback.className = "mt-3 text-sm font-bold text-emerald-600";
+          } else {
+            feedback.textContent = "Try again next quiz";
+            feedback.className = "mt-3 text-sm font-bold text-rose-600";
+          }
+          state.lab.answered = true;
+          saveState();
+        }
+      });
+
+      el.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderCommands();
+      });
+
+      el.interviewSearch.addEventListener("input", (e) => {
+        state.interview.search = e.target.value;
+        state.interview.page = 1;
+        renderInterviewList();
+      });
+
+      document
+        .getElementById("darkModeToggle")
+        .addEventListener("click", toggleTheme);
+      document
+        .getElementById("exportDataBtn")
+        .addEventListener("click", exportJSON);
+      document
+        .getElementById("printCheatBtn")
+        .addEventListener("click", () => window.print());
+      document
+        .getElementById("exportInterviewBtn")
+        .addEventListener("click", exportInterviewJSON);
+
+      document
+        .getElementById("prevInterviewPageBtn")
+        .addEventListener("click", () => {
+          state.interview.page = Math.max(1, state.interview.page - 1);
+          renderInterviewList();
+        });
+
+      document
+        .getElementById("nextInterviewPageBtn")
+        .addEventListener("click", () => {
+          const total = Math.max(
+            1,
+            Math.ceil(interviewFiltered().length / state.interview.pageSize),
+          );
+          state.interview.page = Math.min(total, state.interview.page + 1);
+          renderInterviewList();
+        });
+
+      document
+        .getElementById("resetLearningBtn")
+        .addEventListener("click", () => {
+          state.learning.lessonIndex = 0;
+          state.learning.quizIndex = 0;
+          state.learning.quizScore = 0;
+          state.learning.answered = false;
+          state.learning.completed = new Set();
+          renderLesson();
+          renderLearningQuiz();
+          renderLearningProgress();
+          renderStats();
+          saveState();
+        });
+
+      document.getElementById("prevLessonBtn").addEventListener("click", () => {
+        state.learning.lessonIndex = Math.max(
+          0,
+          state.learning.lessonIndex - 1,
+        );
+        renderLesson();
+      });
+
+      document.getElementById("nextLessonBtn").addEventListener("click", () => {
+        state.learning.lessonIndex = Math.min(
+          learningPath.length - 1,
+          state.learning.lessonIndex + 1,
+        );
+        renderLesson();
+      });
+
+      document
+        .getElementById("completeLessonBtn")
+        .addEventListener("click", () => {
+          const cmd = learningPath[state.learning.lessonIndex].command;
+          state.learning.completed.add(cmd);
+          renderLesson();
+          renderLearningProgress();
+          renderStats();
+          saveState();
+        });
+
+      document
+        .getElementById("prevLearningQuizBtn")
+        .addEventListener("click", () => {
+          state.learning.quizIndex =
+            state.learning.quizIndex === 0
+              ? learningQuizBank.length - 1
+              : state.learning.quizIndex - 1;
+          state.learning.answered = false;
+          renderLearningQuiz();
+        });
+
+      document
+        .getElementById("nextLearningQuizBtn")
+        .addEventListener("click", () => {
+          state.learning.quizIndex =
+            (state.learning.quizIndex + 1) % learningQuizBank.length;
+          state.learning.answered = false;
+          renderLearningQuiz();
+        });
+
+      document.getElementById("prevDrillBtn").addEventListener("click", () => {
+        state.lab.drillIndex = Math.max(0, state.lab.drillIndex - 1);
+        renderDrill();
+      });
+
+      document.getElementById("nextDrillBtn").addEventListener("click", () => {
+        state.lab.drillIndex = Math.min(
+          learningPath.length - 1,
+          state.lab.drillIndex + 1,
+        );
+        renderDrill();
+      });
+
+      document
+        .getElementById("randomDrillBtn")
+        .addEventListener("click", () => {
+          state.lab.drillIndex = Math.floor(
+            Math.random() * learningPath.length,
+          );
+          renderDrill();
+        });
+
+      document
+        .getElementById("prevLabQuizBtn")
+        .addEventListener("click", () => {
+          state.lab.quizIndex =
+            state.lab.quizIndex === 0
+              ? labQuizBank.length - 1
+              : state.lab.quizIndex - 1;
+          state.lab.answered = false;
+          renderLabQuiz();
+        });
+
+      document
+        .getElementById("nextLabQuizBtn")
+        .addEventListener("click", () => {
+          state.lab.quizIndex = (state.lab.quizIndex + 1) % labQuizBank.length;
+          state.lab.answered = false;
+          renderLabQuiz();
+        });
+
+      loadState();
+      renderTabs();
+      renderStats();
+      renderLevelFilters();
+      renderCommands();
+      renderConceptTabs();
+      renderConcepts();
+      renderImages();
+      renderLesson();
+      renderLearningQuiz();
+      renderLearningProgress();
+      renderComparison();
+      renderMustKnowInterview();
+      renderInterviewLevelFilters();
+      renderInterviewList();
+      renderDrill();
+      renderLabQuiz();
+      renderFavorites();
+    </script>
+  </body>
+</html>
